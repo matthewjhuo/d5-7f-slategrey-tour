@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>遠雄山禾 D5-7F • Slate Grey 質感層次灰 — 雙格局 100 視角互動空間導覽</title>
+<style>
+  :root {
+    --bg: #111316;
+    --bg-elev: #191c21;
+    --bg-card: #20242b;
+    --bg-hover: #272c35;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #f0f2f5;
+    --text-dim: #9aa3b2;
+    --text-muted: #6e7787;
+    --accent: #d98a4e;
+    --accent-soft: rgba(217, 138, 78, 0.16);
+    --cool: #7cb3d8;
+    --radius: 14px;
+    --radius-sm: 9px;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, rgba(217, 138, 78, 0.07), transparent 60%),
+                radial-gradient(900px 500px at 10% 10%, rgba(124, 179, 216, 0.06), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  header.topbar {
+    position: sticky; top: 0; z-index: 60;
+    backdrop-filter: blur(18px);
+    background: rgba(17, 19, 22, 0.88);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1520px; margin: 0 auto;
+    padding: 11px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #2d323b, #171a1f);
+    border: 1px solid rgba(217, 138, 78, 0.5);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 13px; color: var(--accent);
+  }
+  .brand-title { font-size: 15px; font-weight: 700; letter-spacing: 0.03em; }
+  .brand-sub { font-size: 11px; color: var(--text-dim); letter-spacing: 0.06em; }
+
+  nav.tabs { display: flex; gap: 5px; flex-wrap: wrap; }
+  nav.tabs button {
+    padding: 7px 14px; border-radius: 999px; font-size: 12.8px; font-weight: 600;
+    color: var(--text-dim); border: 1px solid transparent; transition: all 0.2s;
+  }
+  nav.tabs button:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+  nav.tabs button.active {
+    color: #fff; background: var(--accent-soft); border-color: rgba(217, 138, 78, 0.52);
+  }
+
+  /* Layout Variant Switcher */
+  .variant-switch {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #12151a; padding: 4px; border-radius: 999px;
+    border: 1px solid rgba(217, 138, 78, 0.4);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  .variant-switch button {
+    padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    color: var(--text-dim); transition: all 0.18s;
+  }
+  .variant-switch button.active {
+    background: var(--accent); color: #111;
+    box-shadow: 0 2px 10px rgba(217, 138, 78, 0.38);
+  }
+
+  main { max-width: 1520px; margin: 0 auto; padding: 20px 22px 64px; }
+  section.panel { display: none; animation: fadeIn 0.25s ease; }
+  section.panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .sec-head h1, .sec-head h2 { font-size: 21px; font-weight: 700; }
+  .sec-head p { font-size: 13px; color: var(--text-dim); margin-top: 3px; }
+
+  .zone-bar { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .chip {
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px;
+    background: var(--bg-elev); color: var(--text-dim);
+    border: 1px solid var(--border); transition: all 0.16s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .chip:hover { color: var(--text); border-color: var(--border-strong); }
+  .chip.active { background: var(--accent); color: #121417; font-weight: 700; border-color: var(--accent); }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  .explorer-grid {
+    display: grid; grid-template-columns: minmax(380px, 1.05fr) minmax(420px, 1.15fr);
+    gap: 20px; align-items: start;
+  }
+  @media (max-width: 1080px) { .explorer-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  }
+  .card-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.02); flex-wrap: wrap;
+  }
+  .card-bar-title { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700;
+  }
+  .toggle-group {
+    display: inline-flex; background: var(--bg); padding: 3px; border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .toggle-group button { font-size: 11.5px; padding: 4px 11px; border-radius: 999px; color: var(--text-dim); }
+  .toggle-group button.active { background: var(--bg-hover); color: #fff; font-weight: 700; }
+
+  .plan-wrap {
+    position: relative; width: 100%; aspect-ratio: 1200 / 750;
+    background: #d8d6d2; user-select: none; overflow: hidden;
+  }
+  .plan-wrap img.plan-bg { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.03) brightness(0.97); }
+  .plan-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .pin {
+    position: absolute; transform: translate(-50%, -50%);
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(20, 23, 28, 0.86); border: 2px solid #fff;
+    color: #fff; font-size: 10px; font-weight: 700;
+    display: grid; place-items: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5); transition: 0.16s; z-index: 4;
+  }
+  .pin.minor { width: 16px; height: 16px; font-size: 8px; background: rgba(24, 28, 34, 0.72); border-width: 1.5px; z-index: 2; }
+  .pin:hover { transform: translate(-50%, -50%) scale(1.25); z-index: 15; border-color: var(--accent); }
+  .pin.active {
+    width: 28px; height: 28px; font-size: 11px;
+    background: var(--accent); color: #111; border-color: #fff;
+    box-shadow: 0 0 0 6px rgba(217, 138, 78, 0.32), 0 6px 18px rgba(0, 0, 0, 0.6); z-index: 20;
+  }
+  .pin-tooltip {
+    position: absolute; pointer-events: none; z-index: 30;
+    background: rgba(15, 18, 22, 0.94); color: #fff;
+    border: 1px solid rgba(217, 138, 78, 0.55);
+    padding: 5px 10px; border-radius: 8px; font-size: 12px; white-space: nowrap;
+    transform: translate(-50%, -135%); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    opacity: 0; transition: opacity 0.12s;
+  }
+  .pin-tooltip.show { opacity: 1; }
+  .plan-footer {
+    padding: 11px 16px; font-size: 12px; color: var(--text-dim);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+  }
+  .legend-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; }
+
+  .stage-img-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 10;
+    background: #0c0e11; overflow: hidden; cursor: zoom-in;
+  }
+  .stage-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s, transform 0.35s; }
+  .stage-img-wrap:hover img { transform: scale(1.015); }
+  .stage-overlay-top {
+    position: absolute; top: 12px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none;
+  }
+  .stage-tag {
+    pointer-events: auto; background: rgba(15, 17, 21, 0.8); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14); padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  }
+  .stage-controls {
+    position: absolute; bottom: 12px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .btn-glass {
+    background: rgba(15, 17, 21, 0.82); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16); padding: 7px 13px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 600; color: #fff; transition: 0.16s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-glass:hover, .btn-glass.active { background: var(--accent); color: #111; border-color: var(--accent); }
+
+  .stage-body { padding: 16px 18px 18px; }
+  .stage-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .stage-title-row h3 { font-size: 18px; font-weight: 700; }
+  .specs-mini { display: flex; gap: 8px; flex-wrap: wrap; }
+  .spec-chip { font-size: 11.5px; color: var(--text-dim); background: var(--bg-card); border: 1px solid var(--border); padding: 3px 9px; border-radius: 6px; }
+  .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 14px; }
+  @media (max-width: 680px) { .notes-grid { grid-template-columns: 1fr; } }
+  .note-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
+  .note-box .k { font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 4px; letter-spacing: 0.05em; }
+  .note-box .v { font-size: 12.5px; color: #d7dce4; line-height: 1.55; }
+
+  .walk-label { font-size: 12px; color: var(--text-dim); font-weight: 600; margin-bottom: 8px; }
+  .walk-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 600px) { .walk-row { grid-template-columns: repeat(2, 1fr); } }
+  .walk-btn { background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px; overflow: hidden; text-align: left; transition: 0.16s; }
+  .walk-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .walk-btn img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+  .walk-btn span { display: block; padding: 5px 7px; font-size: 11px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .search-input {
+    background: var(--bg-elev); border: 1px solid var(--border-strong);
+    color: var(--text); padding: 9px 14px; border-radius: 999px;
+    font-size: 13px; width: 290px; max-width: 100%; outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .g-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: 0.18s; }
+  .g-card:hover { transform: translateY(-3px); border-color: rgba(217, 138, 78, 0.55); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45); }
+  .g-thumb { position: relative; aspect-ratio: 16/10; background: #0e1013; overflow: hidden; }
+  .g-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .g-card:hover .g-thumb img { transform: scale(1.04); }
+  .g-num { position: absolute; top: 8px; left: 8px; background: rgba(14, 16, 20, 0.82); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .g-meta { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .g-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g-zone { font-size: 11px; color: var(--text-muted); flex-shrink: 0; }
+
+  .compare-wrap {
+    position: relative; width: 100%; max-width: 1140px; margin: 0 auto;
+    aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border-strong); box-shadow: var(--shadow);
+    user-select: none; touch-action: none; background: #0d0f12;
+  }
+  .compare-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .compare-before-clip { position: absolute; inset: 0; width: 50%; overflow: hidden; }
+  .compare-before-clip img { width: 100%; height: 100%; max-width: none; }
+  .compare-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; cursor: ew-resize; box-shadow: 0 0 14px rgba(0, 0, 0, 0.8); }
+  .compare-knob {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #111; font-weight: 900; font-size: 14px;
+    display: grid; place-items: center; border: 3px solid #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  }
+  .compare-label {
+    position: absolute; top: 16px; padding: 6px 14px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; background: rgba(15, 17, 21, 0.82); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16); pointer-events: none;
+  }
+  .compare-label.left { left: 16px; color: #e2c19c; }
+  .compare-label.right { right: 16px; color: #d2e4f0; }
+
+  .aerial-stage { max-width: 1120px; margin: 0 auto 24px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .aerial-view { position: relative; aspect-ratio: 16/10; background: #14161a; cursor: zoom-in; }
+  .aerial-view img { width: 100%; height: 100%; object-fit: cover; }
+  .aerial-bar { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .aerial-slider { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .sheets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .sheet-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: 0.18s; }
+  .sheet-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .sheet-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .sheet-card .info { padding: 11px 14px; }
+  .sheet-card .info h4 { font-size: 13.5px; font-weight: 700; }
+  .sheet-card .info p { font-size: 12px; color: var(--text-dim); margin-top: 3px; }
+
+  .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .app-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .app-card h4 { font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .app-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .app-list li { font-size: 12.8px; color: #d3d9e2; padding-left: 14px; position: relative; }
+  .app-list li::before { content: "•"; color: var(--accent); position: absolute; left: 0; font-weight: 900; }
+  .app-actions { display: flex; gap: 7px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border); }
+  .btn-jump { font-size: 11.5px; padding: 5px 10px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border-strong); color: var(--text); transition: 0.15s; }
+  .btn-jump:hover { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
+
+  .audit-table-wrap { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; margin-top: 14px; }
+  table.audit { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.audit th, table.audit td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  table.audit th { background: rgba(255, 255, 255, 0.03); color: var(--accent); font-weight: 700; font-size: 12px; }
+  table.audit tr:last-child td { border-bottom: none; }
+  .status-ok { color: #67d598; font-weight: 700; }
+
+  .lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(9, 11, 14, 0.95); backdrop-filter: blur(16px); display: none; flex-direction: column; }
+  .lightbox.open { display: flex; }
+  .lb-head { padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
+  .lb-title { font-size: 15px; font-weight: 700; }
+  .lb-sub { font-size: 12px; color: var(--text-dim); margin-left: 8px; }
+  .lb-main { flex: 1; position: relative; display: grid; place-items: center; padding: 18px 64px; overflow: hidden; }
+  .lb-main img { max-width: 100%; max-height: calc(100vh - 170px); border-radius: 10px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7); transition: transform 0.25s; cursor: zoom-in; }
+  .lb-main img.zoomed { transform: scale(1.65); cursor: zoom-out; }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; font-size: 20px; display: grid; place-items: center; transition: 0.16s; }
+  .lb-nav:hover { background: var(--accent); color: #111; }
+  .lb-nav.prev { left: 14px; }
+  .lb-nav.next { right: 14px; }
+  .lb-foot { padding: 10px 20px 14px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">D5</div>
+      <div>
+        <div class="brand-title">遠雄山禾 D5-7F • Slate Grey 質感層次灰</div>
+        <div class="brand-sub" id="brandSub">目前檢視：三房＋餐廳餐桌＆電腦區版（共 100 視角）</div>
+      </div>
+    </div>
+
+    <div class="variant-switch" id="variantSwitch" title="一鍵切換兩種空間格局">
+      <button data-variant="3bed" class="active">三房＋餐廳電腦桌版</button>
+      <button data-variant="std">二房＋電競書房版</button>
+    </div>
+
+    <nav class="tabs" id="mainTabs">
+      <button class="active" data-tab="explorer">互動平面導覽</button>
+      <button data-tab="gallery">100 視角圖庫</button>
+      <button data-tab="compare">格局＆風格對比</button>
+      <button data-tab="aerial">剖牆鳥瞰 & 圖冊</button>
+      <button data-tab="specs">家電清單 & 實景核對</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: FLOOR PLAN EXPLORER -->
+  <section id="tab-explorer" class="panel active">
+    <div class="sec-head">
+      <div>
+        <h1>互動平面導覽</h1>
+        <p>可由上方橘色開關一鍵切換「三房＋餐廳電腦桌版」與「二房＋電競書房版」，點擊平面圖相機點即時漫遊。</p>
+      </div>
+      <div class="zone-bar" id="explorerZoneBar" style="margin-bottom:0;"></div>
+    </div>
+
+    <div class="explorer-grid">
+      <div class="card">
+        <div class="card-bar">
+          <div class="card-bar-title">正投影彩色平面圖 <span class="badge" id="pinCountBadge">17 個視角</span></div>
+          <div class="toggle-group" id="pinDensityToggle">
+            <button class="active" data-mode="hero">經典 18 鏡</button>
+            <button data-mode="all">全部 89 室內鏡</button>
+          </div>
+        </div>
+        <div class="plan-wrap" id="planWrap">
+          <img class="plan-bg" id="planBgImg" src="renders_slategrey_3bed/091_PLAN_ORTHO_TOP.webp" alt="正投影彩色平面圖" />
+          <svg class="plan-svg" viewBox="0 0 1200 750" id="fovSvg"></svg>
+          <div id="pinsLayer"></div>
+          <div class="pin-tooltip" id="pinTooltip"></div>
+        </div>
+        <div class="plan-footer">
+          <div class="legend-row">
+            <span class="legend-item"><span class="dot" style="background:#d98a4e;"></span>目前視角與視線方向</span>
+            <span class="legend-item"><span class="dot" style="background:#7cb3d8;"></span>公區 / 餐廚</span>
+            <span class="legend-item"><span class="dot" style="background:#a3d9a5;"></span>臥室 / 書房</span>
+            <span class="legend-item"><span class="dot" style="background:#c5a3e0;"></span>衛浴 / 陽台</span>
+          </div>
+          <span>對齊 DWG 1:1 座標</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage-img-wrap" id="stageImgWrap" title="點擊放大檢視">
+          <img id="stageImg" src="renders_slategrey_3bed/006_DINING.webp" alt="視角預覽" />
+          <div class="stage-overlay-top">
+            <span class="stage-tag" id="stageBadge">#006</span>
+            <span class="stage-tag" id="stageZoneBadge">餐廳</span>
+          </div>
+          <div class="stage-controls">
+            <div style="display:flex; gap:6px;">
+              <button class="btn-glass" id="btnPrev">← 上一鏡</button>
+              <button class="btn-glass" id="btnNext">下一鏡 →</button>
+              <button class="btn-glass" id="btnAutoPlay">▶ 自動導覽</button>
+            </div>
+            <button class="btn-glass" id="btnFullscreen">⛶ 全螢幕</button>
+          </div>
+        </div>
+        <div class="stage-body">
+          <div class="stage-title-row">
+            <div>
+              <h3 id="stageTitle"></h3>
+              <div style="font-size:12px; color:var(--text-muted);" id="stageCamRaw"></div>
+            </div>
+            <div class="specs-mini" id="stageSpecs"></div>
+          </div>
+          <div class="notes-grid" id="stageNotes"></div>
+          <div class="walk-label">前往相鄰空間視角</div>
+          <div class="walk-row" id="walkRow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 100-VIEW GALLERY -->
+  <section id="tab-gallery" class="panel">
+    <div class="sec-head">
+      <div>
+        <h2>100 視角完整圖庫</h2>
+        <p>依目前上方選擇的格局版本即時切換圖庫，支援空間篩選與關鍵字搜尋。</p>
+      </div>
+      <input class="search-input" id="gallerySearch" type="search" placeholder="搜尋視角編號或關鍵字（如：次臥二、電腦桌、鞋櫃）..." />
+    </div>
+    <div class="zone-bar" id="galleryZoneBar"></div>
+    <div style="font-size:12.5px; color:var(--text-dim); margin-bottom:12px;" id="galleryCount">顯示 100 / 100 個視角</div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- TAB 3: LAYOUT & STYLE COMPARE SLIDER -->
+  <section id="tab-compare" class="panel">
+    <div class="sec-head">
+      <div>
+        <h2>即時拖曳對比：格局切換 & 風格比較</h2>
+        <p>自由切換比對模式——可對比「電競書房版 vs 三房餐桌電腦區版」，也可對比「Fusion 暖木融合 vs Slate Grey 質感灰」。</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div class="toggle-group" id="compareModeToggle">
+          <button class="active" data-cmode="layout">格局對比（書房版 ↔ 三房版）</button>
+          <button data-cmode="style">風格對比（Fusion ↔ 質感灰）</button>
+        </div>
+        <button class="btn-glass" id="btnOpen3Styles">三風格總覽</button>
+      </div>
+    </div>
+
+    <div class="zone-bar" id="compareRoomBar" style="justify-content:center;"></div>
+
+    <div class="compare-wrap" id="compareWrap">
+      <img id="cmpAfter" src="renders_slategrey_3bed/006_DINING.webp" alt="After" />
+      <div class="compare-before-clip" id="cmpClip">
+        <img id="cmpBefore" src="renders_slategrey/006_DINING.webp" alt="Before" />
+      </div>
+      <div class="compare-handle" id="cmpHandle"><div class="compare-knob">↔</div></div>
+      <div class="compare-label left" id="cmpLabelLeft">二房＋電競書房版</div>
+      <div class="compare-label right" id="cmpLabelRight">三房＋餐廳餐桌＆電腦區版</div>
+    </div>
+  </section>
+
+  <!-- TAB 4: AERIAL ORBIT & SHEETS -->
+  <section id="tab-aerial" class="panel">
+    <div class="sec-head">
+      <div>
+        <h2>剖牆鳥瞰 360° 環視 & 視角圖冊</h2>
+        <p>拖曳滑桿環視目前所選格局版本的全室剖牆鳥瞰，下方提供高解析圖冊大圖。</p>
+      </div>
+    </div>
+    <div class="aerial-stage">
+      <div class="aerial-view" id="aerialViewWrap"><img id="aerialImg" src="" alt="剖牆鳥瞰" /></div>
+      <div class="aerial-bar">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <b id="aerialTitle"></b>
+          <span style="font-size:12px; color:var(--text-dim);">點擊畫面放大檢視</span>
+        </div>
+        <input type="range" min="0" max="10" value="0" class="aerial-slider" id="aerialSlider" />
+        <div class="zone-bar" id="aerialPills" style="margin-bottom:0;"></div>
+      </div>
+    </div>
+    <div class="sec-head" style="margin-top:24px;">
+      <div><h2>100 視角大總覽 & 4 張分區圖冊</h2><p>隨上方格局版本切換對應圖冊。</p></div>
+    </div>
+    <div class="sheets-grid" id="sheetsGrid"></div>
+  </section>
+
+  <!-- TAB 5: APPLIANCES & REAL-SITE AUDIT -->
+  <section id="tab-specs" class="panel">
+    <div class="sec-head">
+      <div>
+        <h2>全室質感家電、客製櫃體 & 實景核對清單</h2>
+        <p>涵蓋三房變體（次臥二床組衣櫃＋餐廳電腦桌與四人餐桌並存）、玄關整面鞋櫃、廚房紅藍圈實景配置與全戶 9 道門核對。</p>
+      </div>
+    </div>
+    <div class="app-grid" id="appliancesGrid"></div>
+    <div class="sec-head" style="margin-top:10px;">
+      <div><h2>實景照片與原始建商圖面參考</h2><p>點擊放大對照模型與現場實況。</p></div>
+    </div>
+    <div class="sheets-grid" id="refDocsGrid" style="margin-bottom:28px;"></div>
+    <div class="sec-head">
+      <div><h2>全戶 9 道門片數量與開門方向核對表（對齊 DWG 1:1）</h2><p>已校正主臥房門位置（走道盡頭南北向內開）與工作陽台門把手方向。</p></div>
+    </div>
+    <div class="audit-table-wrap">
+      <table class="audit">
+        <thead><tr><th>#</th><th>門別</th><th>型式 / 門寬</th><th>開啟方向</th><th>鉸鏈側</th><th>把手側</th><th>核對狀態</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>玄關大門</b></td><td>平開門 110 cm</td><td>向室內（西）內開</td><td>北側</td><td>南側</td><td class="status-ok">✓ 整面鞋櫃保留 7.5 cm 安全餘裕</td></tr>
+          <tr><td>2</td><td><b>廚房門</b></td><td>黑框格紋玻璃門 76 cm</td><td>向廚房（北）內開</td><td>東側</td><td>西側</td><td class="status-ok">✓ 內開後距藍圈冰箱留 69 cm</td></tr>
+          <tr><td>3</td><td><b>工作陽台門</b></td><td>三合一通風門 76 cm</td><td>向陽台（南）外開</td><td>東側</td><td>西側</td><td class="status-ok">✓ 把手已校正至西側開啟邊</td></tr>
+          <tr><td>4</td><td><b>次臥房門</b></td><td>平開門 76 cm</td><td>向次臥（北）內開</td><td>東側</td><td>西側</td><td class="status-ok">✓ 除濕清淨機避開門弧 56 cm</td></tr>
+          <tr><td>5</td><td><b>客衛浴門</b></td><td>平開門 66 cm</td><td>向客浴（北）內開</td><td>西側</td><td>東側</td><td class="status-ok">✓ 與 DWG 完全一致</td></tr>
+          <tr><td>6</td><td><b>主臥房門</b></td><td>平開門 80 cm</td><td>向主臥（西）內開</td><td>北側</td><td>南側</td><td class="status-ok">✓ 已移回走道正盡頭</td></tr>
+          <tr><td>7</td><td><b>主衛浴門</b></td><td>平開門 70 cm</td><td>向主浴（西）內開</td><td>南側</td><td>北側</td><td class="status-ok">✓ 位於主臥玄關內側</td></tr>
+          <tr><td>8</td><td><b>次臥二／書房門</b></td><td>平開門 76 cm</td><td>向房內（南）內開</td><td>西側</td><td>東側</td><td class="status-ok">✓ 避開衣櫃與空氣清淨機</td></tr>
+          <tr><td>9</td><td><b>前陽台落地門</b></td><td>雙片橫拉門 204 cm</td><td>左右橫拉</td><td>—</td><td>—</td><td class="status-ok">✓ 不佔室內迴轉空間</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <div class="lb-head">
+    <div><span class="lb-title" id="lbTitle"></span><span class="lb-sub" id="lbSub"></span></div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-glass" id="lbLocateBtn">📍 在平面圖定位</button>
+      <button class="btn-glass" id="lbZoomBtn">🔍 縮放</button>
+      <button class="btn-glass" id="lbCloseBtn">✕ 關閉 (Esc)</button>
+    </div>
+  </div>
+  <div class="lb-main">
+    <button class="lb-nav prev" id="lbPrev">‹</button>
+    <img id="lbImg" src="" alt="" />
+    <button class="lb-nav next" id="lbNext">›</button>
+  </div>
+  <div class="lb-foot">
+    <div id="lbDesc"></div>
+    <div style="white-space:nowrap;">快捷鍵：← / → 切換視角 • 點擊圖片縮放 • Esc 關閉</div>
+  </div>
+</div>
+
+<script>
+const VARIANTS = {
+  "3bed": {
+    dir: "renders_slategrey_3bed",
+    subtitle: "目前檢視：三房＋餐廳餐桌＆電腦區版（D5-7F-SlateGrey-3Bed.blend）",
+    views: [{"id": 1, "file": "001_HOME.webp", "label": "全室鳥瞰", "camName": "01 | 全室鳥瞰  /  HOME", "zone": "aerial", "isHero": true, "isAerial": true, "u": 64.76, "v": 179.58, "angle": -100.8, "x": 5.7, "y": -5.96, "z": 26.86, "lens": 18.0, "design": "三房、兩衛與兩座陽台都留在原位。客餐廳用銀灰石紋磚，從臥室走道起改鋪煙灰木地板。", "site": "右上方為玄關，圖面下方是西向前陽台。鳥瞰時隱藏部分牆體、頂面與高櫃。", "neighbors": [91, 92, 93, 94]}, {"id": 2, "file": "002_ENTRY.webp", "label": "玄關", "camName": "02 | 玄關  /  ENTRY", "zone": "entry", "isHero": true, "isAerial": false, "u": 78.86, "v": 24.3, "angle": -85.4, "x": 7.56, "y": 6.85, "z": 1.35, "lens": 14.5, "design": "大門正對面配置整面 219 cm 懸浮深石紋灰鞋櫃（35 cm 精準深度保留 114.5 cm 開門淨距），採五門對稱、中段霧白石英石暖光壁龕與底部 18 cm 懸浮燈帶。", "site": "右側穿鞋凳與電箱下方留白位整合掃拖機器人自動集塵基座，完全避開分電箱檢修門與開關。", "neighbors": [19, 3, 21, 20]}, {"id": 3, "file": "003_OPEN_PLAN.webp", "label": "從餐廳望向客廳", "camName": "03 | 從餐廳望向客廳  /  OPEN PLAN", "zone": "lounge", "isHero": true, "isAerial": false, "u": 76.35, "v": 24.5, "angle": 95.9, "x": 7.23, "y": 6.83, "z": 1.31, "lens": 19.6, "design": "石墨灰咖啡櫃與炭黑電視櫃隔著餐桌相望。淺灰石紋磚一路鋪向西窗，串起客餐廳。", "site": "小直徑黑色吊燈降低視覺重量。燈位要配合餐桌中心，避免停在座位上方。", "neighbors": [21, 19, 2, 22]}, {"id": 4, "file": "004_LOUNGE.webp", "label": "客廳", "camName": "04 | 客廳  /  LOUNGE", "zone": "lounge", "isHero": true, "isAerial": false, "u": 72.27, "v": 43.88, "angle": 87.4, "x": 6.69, "y": 5.24, "z": 1.28, "lens": 18.3, "design": "淺灰地毯襯出鴿灰布沙發，兩側深色窗簾收在窗邊。白紗柔化西曬，茶几換成黑色圓柱腳。", "site": "兩牆間約 316 公分。茶几與低櫃相距約 102 公分，留給通往前陽台的動線。", "neighbors": [27, 26, 39, 36]}, {"id": 5, "file": "005_MEDIA.webp", "label": "電視牆", "camName": "05 | 電視牆  /  MEDIA", "zone": "lounge", "isHero": true, "isAerial": false, "u": 82.23, "v": 63.52, "angle": 151.3, "x": 8.0, "y": 3.62, "z": 1.25, "lens": 22.5, "design": "電視牆改成細灰紋白石，窗邊只留一小段黑格柵。下方炭黑懸浮櫃和 75 吋電視連成一組。", "site": "櫃體沿牆懸浮，聲霸放在檯面。電視顯示靜態時鐘，可在模型的 03F 集合關閉。", "neighbors": [37, 33, 31, 28]}, {"id": 6, "file": "006_DINING.webp", "label": "餐廳餐桌與電腦區", "camName": "06 | 餐廳餐桌與電腦區  /  DINING & DESK", "zone": "dining", "isHero": true, "isAerial": false, "u": 79.55, "v": 60.67, "angle": -126.4, "x": 7.65, "y": 3.85, "z": 1.36, "lens": 15.5, "design": "完整保留原有四人霧白石英石餐桌、四張跳色皮餐椅與薄盤吊燈（移至咖啡吧正前方），並於餐廳北側西牆整合 158 cm 雙螢幕電競升降桌、主機、人體工學椅、深石紋灰背板與胡桃木暖光展示層板。", "site": "電腦桌緊貼西牆對齊 DWG 雙連插座（FL+30cm），與四人餐椅錯位不干涉，玄關往客廳仍保有約 146 cm 寬敞動線。", "neighbors": [45, 23, 34, 36]}, {"id": 7, "file": "007_COFFEE.webp", "label": "咖啡吧", "camName": "07 | 咖啡吧  /  COFFEE", "zone": "dining", "isHero": true, "isAerial": false, "u": 74.95, "v": 60.62, "angle": -49.3, "x": 7.04, "y": 3.85, "z": 1.42, "lens": 26.0, "design": "石墨灰抽屜上方鋪淺灰石材。煙燻玻璃後方保留層板燈，咖啡機旁的空檯面可以備餐。", "site": "櫃寬約 164 公分，咖啡機插座為新增提案。請核對插頭深度和上方加水高度。", "neighbors": [37, 33, 24, 38]}, {"id": 8, "file": "008_KITCHEN.webp", "label": "廚房", "camName": "08 | 廚房  /  KITCHEN", "zone": "kitchen", "isHero": true, "isAerial": false, "u": 71.08, "v": 9.13, "angle": -159.6, "x": 6.53, "y": 8.1, "z": 1.35, "lens": 19.9, "design": "依實景照片還原建商白色亮面廚具：斜背式黑玻油煙機配外露不鏽鋼煙罩、三門白吊櫃、落地式黑玻烘碗機與廚下淨水龍頭；水槽右側（藍圈）配置 74 cm 霧炭灰變頻多門冰箱，對面入口側（紅圈）嵌入白色雙層電器高櫃。", "site": "電器高櫃對齊 DWG 專迴插座（FL+140cm 微波蒸烤爐／FL+90cm 炊飯器抽盤配 IH 電子鍋與氣炸鍋）；廚房門內開後距冰箱保留 69 cm 淨距。", "neighbors": [41, 42, 20, 43]}, {"id": 9, "file": "009_HALL.webp", "label": "臥室走道", "camName": "09 | 臥室走道  /  HALL", "zone": "hall", "isHero": true, "isAerial": false, "u": 68.85, "v": 55.12, "angle": 180.0, "x": 6.24, "y": 4.31, "z": 1.31, "lens": 26.0, "design": "依 DWG 校正門扇配置：右側為客衛浴與次臥 2 扇門、左側為電競工作室門，走道正盡頭為主臥房門（鉸鏈在北、向西內開進主臥玄關）。", "site": "進主臥門後即見圓弧暖光端景牆與主衛浴門，兼顧公私領域隱私與走道視覺收斂。", "neighbors": [36, 34, 45, 38]}, {"id": 10, "file": "010_PRIMARY.webp", "label": "主臥", "camName": "10 | 主臥  /  PRIMARY", "zone": "primary", "isHero": true, "isAerial": false, "u": 34.36, "v": 75.48, "angle": 98.6, "x": 1.69, "y": 2.63, "z": 1.28, "lens": 15.4, "design": "靠窗用炭灰布簾和白紗分層遮光。床頭與床尾毯選用深灰，保留淺色棉被和枕套的織紋。", "site": "主要睡眠區約 310 × 290 公分，未含入口。床尾掛電視需另確認電源和訊號走線。", "neighbors": [60, 49, 54, 61]}, {"id": 11, "file": "011_DRESSING.webp", "label": "主臥衣櫃與鏡台", "camName": "11 | 主臥衣櫃與鏡台  /  DRESSING", "zone": "primary", "isHero": true, "isAerial": false, "u": 30.87, "v": 104.64, "angle": -90.9, "x": 1.22, "y": 0.22, "z": 1.32, "lens": 17.0, "design": "主臥衣櫃與梳妝鏡台維持中霧面柔灰烤漆，東北側內凹角位精準嵌入霧鏡玻璃電子衣櫥（LG Styler 尺寸），梳妝檯面配置吹風機立座。", "site": "電子衣櫥完全退讓於主臥入口與主衛浴動線之外，不干涉任何門片開合。", "neighbors": [56, 53, 50, 55]}, {"id": 12, "file": "012_GUEST.webp", "label": "次臥兼客房", "camName": "12 | 次臥兼客房  /  GUEST", "zone": "guest", "isHero": true, "isAerial": false, "u": 45.01, "v": 43.09, "angle": -165.0, "x": 3.09, "y": 5.3, "z": 1.26, "lens": 16.3, "design": "床頭用淺灰圓角飾板，窗邊改用煙灰百葉。書桌靠牆擺，圓凳可以推回桌下。", "site": "房間約 350 × 188 公分，桌緣距床架僅約 42 公分。若常用書桌，建議改折疊式。", "neighbors": [70, 63, 69, 67]}, {"id": 13, "file": "013_STUDIO.webp", "label": "次臥二（原書房）", "camName": "13 | 次臥二（原書房）  /  BEDROOM 3", "zone": "studio", "isHero": true, "isAerial": false, "u": 49.77, "v": 65.52, "angle": 73.8, "x": 3.72, "y": 3.45, "z": 1.34, "lens": 16.5, "design": "原電競房（190 × 326 cm）改回完整「次臥二」：配置 3.5 尺單人加大霧灰抽屜床架、軟包床頭與暖白間接洗牆燈、懸浮床頭櫃與乳白球形燈，以及頂天三門中霧面柔灰系統衣櫃。", "site": "三門衣櫃（58 cm 深）與床位完全避開次臥二門扇內開弧線，保留木百葉、壁燈、西牆掛畫、空氣清淨機與直立循環扇。", "neighbors": [71, 77, 78, 72]}, {"id": 14, "file": "014_EN_SUITE.webp", "label": "主衛浴", "camName": "14 | 主衛浴  /  EN SUITE", "zone": "bath", "isHero": true, "isAerial": false, "u": 29.61, "v": 69.22, "angle": -142.1, "x": 1.06, "y": 3.14, "z": 1.38, "lens": 14.2, "design": "以灰白石紋磚搭配黑染木浴櫃，檯面保留白色。鏡櫃上下補光，淋浴區維持透光。", "site": "主衛照片的左右配置與圖面有別。本版沿用 DWG，請依交屋現況核對門向及排水。", "neighbors": [82, 80, 79, 81]}, {"id": 15, "file": "015_BATH.webp", "label": "客衛浴", "camName": "15 | 客衛浴  /  BATH", "zone": "bath", "isHero": true, "isAerial": false, "u": 51.08, "v": 47.22, "angle": -71.0, "x": 3.89, "y": 4.96, "z": 1.36, "lens": 14.9, "design": "洗手台和馬桶在同一側，淋浴間留在最內側。牆磚選淺灰，地面與浴櫃逐層加深。", "site": "保留原管道間。窗戶、暖風機檢修口與鏡櫃高度需核對現況。", "neighbors": [83, 85, 84, 46]}, {"id": 16, "file": "016_TERRACE.webp", "label": "前陽台", "camName": "16 | 前陽台  /  TERRACE", "zone": "balcony", "isHero": true, "isAerial": false, "u": 64.13, "v": 107.88, "angle": 18.5, "x": 5.61, "y": -0.05, "z": 1.23, "lens": 17.1, "design": "灰色坐凳與圓桌靠側牆擺放，讓出進出陽台的位置。桌面延續客廳茶几的灰白石紋。", "site": "平面內框約 224 × 120 公分。外景為示意，活動家具需避開水龍頭和落水口。", "neighbors": [88, 86, 87, 30]}, {"id": 17, "file": "017_UTILITY.webp", "label": "工作陽台", "camName": "17 | 工作陽台  /  UTILITY", "zone": "balcony", "isHero": true, "isAerial": false, "u": 42.95, "v": 16.42, "angle": -178.4, "x": 2.82, "y": 7.5, "z": 1.32, "lens": 17.5, "design": "深灰層板集中放洗衣用品，白色洗烘機靠牆疊放。沿用灰色外牆磚與黑色門框。", "site": "洗烘機疊放、冷氣室外機及熱水器管線均需核對。保留開門、排水與維修空間。", "neighbors": [89, 90, 44, 64]}, {"id": 18, "file": "018_BED_WALL.webp", "label": "主臥床頭", "camName": "18 | 主臥床頭  /  BED WALL", "zone": "primary", "isHero": true, "isAerial": false, "u": 23.58, "v": 88.22, "angle": -0.1, "x": 0.26, "y": 1.58, "z": 1.3, "lens": 22.8, "design": "深灰橫紋床頭板襯托淺灰色寢具。間接光沿背牆上緣和右上圓角延伸，左側掛一盞黑桿玻璃球燈。", "site": "圓角是薄飾板的造型，保留原隔牆。施工前確認側邊窗簾、燈槽與床頭開關的位置。", "neighbors": [58, 59, 62, 50]}, {"id": 19, "file": "019_ENTRY_BENCH.webp", "label": "玄關座凳與掛勾低角", "camName": "19 | 玄關座凳與掛勾低角  /  ENTRY BENCH", "zone": "entry", "isHero": false, "isAerial": false, "u": 77.5, "v": 23.45, "angle": -36.7, "x": 7.38, "y": 6.92, "z": 0.92, "lens": 18.0, "design": "", "site": "", "neighbors": [2, 3, 21, 20]}, {"id": 20, "file": "020_ENTRY_TO_LIVING.webp", "label": "玄關望向餐廚與客廳景深", "camName": "20 | 玄關望向餐廚與客廳景深  /  ENTRY VISTA", "zone": "entry", "isHero": false, "isAerial": false, "u": 79.32, "v": 13.39, "angle": 99.2, "x": 7.62, "y": 7.75, "z": 1.38, "lens": 18.0, "design": "", "site": "", "neighbors": [19, 2, 3, 21]}, {"id": 21, "file": "021_OPEN_HIGH.webp", "label": "餐客廳高眼位全景", "camName": "21 | 餐客廳高眼位全景  /  OPEN PLAN HIGH", "zone": "lounge", "isHero": false, "isAerial": false, "u": 75.76, "v": 25.52, "angle": 96.9, "x": 7.15, "y": 6.75, "z": 1.85, "lens": 17.5, "design": "", "site": "", "neighbors": [3, 19, 2, 22]}, {"id": 22, "file": "022_DINING_SEATED.webp", "label": "餐廳入座望向客廳", "camName": "22 | 餐廳入座望向客廳  /  DINING SEATED", "zone": "dining", "isHero": false, "isAerial": false, "u": 73.48, "v": 35.21, "angle": 92.2, "x": 6.85, "y": 5.95, "z": 1.28, "lens": 18.0, "design": "", "site": "", "neighbors": [39, 27, 21, 3]}, {"id": 23, "file": "023_DINING_TABLE_CU.webp", "label": "餐廳電腦桌與吊燈斜角", "camName": "23 | 餐廳電腦桌與吊燈斜角  /  DINING DESK DETAIL", "zone": "dining", "isHero": false, "isAerial": false, "u": 78.79, "v": 21.88, "angle": 154.7, "x": 7.55, "y": 7.05, "z": 1.32, "lens": 19.0, "design": "", "site": "", "neighbors": [6, 45, 25, 36]}, {"id": 24, "file": "024_DINING_GLASS_DOOR.webp", "label": "餐桌電腦區與廚房玻璃門", "camName": "24 | 餐桌電腦區與廚房玻璃門  /  DESK & GLASS DOOR", "zone": "dining", "isHero": false, "isAerial": false, "u": 80.08, "v": 55.21, "angle": -127.0, "x": 7.72, "y": 4.3, "z": 1.34, "lens": 17.0, "design": "", "site": "", "neighbors": [26, 7, 37, 27]}, {"id": 25, "file": "025_COFFEE_FRONT.webp", "label": "咖啡吧正面立面全覽", "camName": "25 | 咖啡吧正面立面全覽  /  COFFEE FRONT", "zone": "dining", "isHero": false, "isAerial": false, "u": 64.39, "v": 41.27, "angle": 0.0, "x": 5.65, "y": 5.45, "z": 1.35, "lens": 22.0, "design": "", "site": "", "neighbors": [23, 27, 39, 6]}, {"id": 26, "file": "026_COFFEE_ESPRESSO.webp", "label": "咖啡吧義式機與展示櫃特寫", "camName": "26 | 咖啡吧義式機與展示櫃特寫  /  COFFEE BAR DETAIL", "zone": "dining", "isHero": false, "isAerial": false, "u": 74.24, "v": 48.55, "angle": -34.7, "x": 6.95, "y": 4.85, "z": 1.35, "lens": 32.0, "design": "", "site": "", "neighbors": [27, 24, 4, 7]}, {"id": 27, "file": "027_COFFEE_VITRINE.webp", "label": "咖啡吧煙燻玻璃吊櫃仰角", "camName": "27 | 咖啡吧煙燻玻璃吊櫃仰角  /  VITRINE GLOW", "zone": "dining", "isHero": false, "isAerial": false, "u": 72.73, "v": 44.91, "angle": -14.9, "x": 6.75, "y": 5.15, "z": 1.15, "lens": 26.0, "design": "", "site": "", "neighbors": [4, 26, 24, 22]}, {"id": 28, "file": "028_SOFA_POV_TV.webp", "label": "沙發坐姿正視電視牆", "camName": "28 | 沙發坐姿正視電視牆  /  SOFA POV TV", "zone": "lounge", "isHero": false, "isAerial": false, "u": 78.03, "v": 78.85, "angle": 180.0, "x": 7.45, "y": 2.35, "z": 1.02, "lens": 22.0, "design": "", "site": "", "neighbors": [31, 32, 33, 40]}, {"id": 29, "file": "029_LOUNGE_TO_DINING.webp", "label": "客廳回望餐廳與咖啡吧大景", "camName": "29 | 客廳回望餐廳與咖啡吧大景  /  LOUNGE TO DINING", "zone": "lounge", "isHero": false, "isAerial": false, "u": 71.21, "v": 92.18, "angle": -85.9, "x": 6.55, "y": 1.25, "z": 1.34, "lens": 18.0, "design": "", "site": "", "neighbors": [30, 32, 40, 28]}, {"id": 30, "file": "030_LOUNGE_DIAGONAL.webp", "label": "客廳對角望向沙發與餐區", "camName": "30 | 客廳對角望向沙發與餐區  /  LOUNGE DIAGONAL", "zone": "lounge", "isHero": false, "isAerial": false, "u": 65.15, "v": 92.18, "angle": -58.8, "x": 5.75, "y": 1.25, "z": 1.32, "lens": 17.5, "design": "", "site": "", "neighbors": [29, 32, 35, 40]}, {"id": 31, "file": "031_MEDIA_CENTER.webp", "label": "雲紋白石電視牆正立面", "camName": "31 | 雲紋白石電視牆正立面  /  MEDIA CENTER", "zone": "lounge", "isHero": false, "isAerial": false, "u": 78.79, "v": 78.85, "angle": 180.0, "x": 7.55, "y": 2.35, "z": 1.26, "lens": 20.0, "design": "", "site": "", "neighbors": [28, 32, 33, 40]}, {"id": 32, "file": "032_MEDIA_SLATS_GLOW.webp", "label": "炭黑直格柵與暖側光特寫", "camName": "32 | 炭黑直格柵與暖側光特寫  /  SLATS GLOW", "zone": "lounge", "isHero": false, "isAerial": false, "u": 74.24, "v": 82.48, "angle": 145.5, "x": 6.95, "y": 2.05, "z": 1.38, "lens": 30.0, "design": "", "site": "", "neighbors": [28, 31, 29, 40]}, {"id": 33, "file": "033_MEDIA_CONSOLE.webp", "label": "石紋灰懸浮電視櫃與聲霸低角", "camName": "33 | 石紋灰懸浮電視櫃與聲霸低角  /  CONSOLE DETAIL", "zone": "lounge", "isHero": false, "isAerial": false, "u": 75.76, "v": 67.33, "angle": 144.5, "x": 7.15, "y": 3.3, "z": 0.72, "lens": 28.0, "design": "", "site": "", "neighbors": [37, 38, 7, 5]}, {"id": 34, "file": "034_SOFA_RUG_LOW.webp", "label": "淺灰沙發與羊毛地毯低角", "camName": "34 | 淺灰沙發與羊毛地毯低角  /  SOFA & RUG LOW", "zone": "lounge", "isHero": false, "isAerial": false, "u": 66.67, "v": 55.82, "angle": 51.0, "x": 5.95, "y": 4.25, "z": 0.82, "lens": 21.0, "design": "", "site": "", "neighbors": [36, 9, 45, 38]}, {"id": 35, "file": "035_COFFEE_TABLE_CU.webp", "label": "胡桃木圓茶几與黑腳特寫", "camName": "35 | 胡桃木圓茶几與黑腳特寫  /  COFFEE TABLE DETAIL", "zone": "lounge", "isHero": false, "isAerial": false, "u": 67.42, "v": 69.15, "angle": 48.2, "x": 6.05, "y": 3.15, "z": 0.92, "lens": 34.0, "design": "", "site": "", "neighbors": [38, 34, 33, 36]}, {"id": 36, "file": "036_LOUNGE_CURTAIN.webp", "label": "客廳落地紗簾柔光與沙發", "camName": "36 | 客廳落地紗簾柔光與沙發  /  SHEER DAYLIGHT", "zone": "lounge", "isHero": false, "isAerial": false, "u": 67.42, "v": 54.61, "angle": 70.1, "x": 6.05, "y": 4.35, "z": 1.3, "lens": 20.0, "design": "", "site": "", "neighbors": [34, 9, 45, 38]}, {"id": 37, "file": "037_LOUNGE_TO_HALL.webp", "label": "客廳斜望臥室走道弧角端景", "camName": "37 | 客廳斜望臥室走道弧角端景  /  LOUNGE TO HALL", "zone": "lounge", "isHero": false, "isAerial": false, "u": 78.79, "v": 59.45, "angle": -176.3, "x": 7.55, "y": 3.95, "z": 1.3, "lens": 24.0, "design": "", "site": "", "neighbors": [5, 33, 7, 24]}, {"id": 38, "file": "038_CEILING_COVE.webp", "label": "公區天花燈帶與薄盤吊燈仰角", "camName": "38 | 公區天花燈帶與薄盤吊燈仰角  /  CEILING COVE", "zone": "lounge", "isHero": false, "isAerial": false, "u": 70.45, "v": 63.09, "angle": -75.3, "x": 6.45, "y": 3.65, "z": 1.05, "lens": 18.0, "design": "", "site": "", "neighbors": [35, 34, 33, 36]}, {"id": 39, "file": "039_KITCHEN_SLIDER.webp", "label": "廚房黑框細格玻璃拉門近景", "camName": "39 | 廚房黑框細格玻璃拉門近景  /  GLASS SLIDING DOOR", "zone": "kitchen", "isHero": false, "isAerial": false, "u": 69.7, "v": 36.42, "angle": -105.9, "x": 6.35, "y": 5.85, "z": 1.32, "lens": 22.0, "design": "", "site": "", "neighbors": [22, 4, 25, 27]}, {"id": 40, "file": "040_PUBLIC_WIDE.webp", "label": "公區南端超廣角全景", "camName": "40 | 公區南端超廣角全景  /  PUBLIC WIDE", "zone": "lounge", "isHero": false, "isAerial": false, "u": 80.3, "v": 94.0, "angle": -106.9, "x": 7.75, "y": 1.1, "z": 1.42, "lens": 16.0, "design": "", "site": "", "neighbors": [29, 32, 31, 28]}, {"id": 41, "file": "041_KITCHEN_LOW.webp", "label": "廚房檯面與吊櫃底燈低角", "camName": "41 | 廚房檯面與吊櫃底燈低角  /  KITCHEN COUNTER", "zone": "kitchen", "isHero": false, "isAerial": false, "u": 68.94, "v": 8.55, "angle": -156.3, "x": 6.25, "y": 8.15, "z": 1.08, "lens": 22.0, "design": "", "site": "", "neighbors": [8, 42, 43, 20]}, {"id": 42, "file": "042_KITCHEN_HOB.webp", "label": "廚房瓦斯爐與抽油煙機特寫", "camName": "42 | 廚房瓦斯爐與抽油煙機特寫  /  KITCHEN HOB", "zone": "kitchen", "isHero": false, "isAerial": false, "u": 60.61, "v": 8.55, "angle": -137.9, "x": 5.15, "y": 8.15, "z": 1.32, "lens": 28.0, "design": "", "site": "", "neighbors": [43, 41, 44, 8]}, {"id": 43, "file": "043_KITCHEN_SINK.webp", "label": "廚房水槽與備餐檯細節", "camName": "43 | 廚房水槽與備餐檯細節  /  KITCHEN SINK", "zone": "kitchen", "isHero": false, "isAerial": false, "u": 56.06, "v": 8.55, "angle": -42.0, "x": 4.55, "y": 8.15, "z": 1.32, "lens": 28.0, "design": "", "site": "", "neighbors": [44, 42, 41, 8]}, {"id": 44, "file": "044_KITCHEN_TO_DINING.webp", "label": "廚房回望玻璃門與餐廳", "camName": "44 | 廚房回望玻璃門與餐廳  /  KITCHEN TO DINING", "zone": "kitchen", "isHero": false, "isAerial": false, "u": 52.27, "v": 6.12, "angle": -2.4, "x": 4.05, "y": 8.35, "z": 1.34, "lens": 19.0, "design": "", "site": "", "neighbors": [43, 42, 41, 17]}, {"id": 45, "file": "045_HALL_HIGH.webp", "label": "臥室走道高眼位縱深", "camName": "45 | 臥室走道高眼位縱深  /  HALLWAY HIGH", "zone": "hall", "isHero": false, "isAerial": false, "u": 64.39, "v": 55.21, "angle": 180.0, "x": 5.65, "y": 4.3, "z": 1.82, "lens": 22.0, "design": "", "site": "", "neighbors": [34, 6, 9, 36]}, {"id": 46, "file": "046_HALL_ARCH_MID.webp", "label": "走道中段近看弧角端景", "camName": "46 | 走道中段近看弧角端景  /  HALLWAY ARCH MID", "zone": "hall", "isHero": false, "isAerial": false, "u": 50.76, "v": 55.21, "angle": 180.0, "x": 3.85, "y": 4.3, "z": 1.28, "lens": 18.0, "design": "", "site": "", "neighbors": [15, 13, 48, 83]}, {"id": 47, "file": "047_HALL_ARCH_LOW.webp", "label": "走道弧角端景暖光低角特寫", "camName": "47 | 走道弧角端景暖光低角特寫  /  ARCH GLOW DETAIL", "zone": "hall", "isHero": false, "isAerial": false, "u": 39.92, "v": 55.45, "angle": 173.1, "x": 2.42, "y": 4.28, "z": 1.16, "lens": 14.0, "design": "", "site": "", "neighbors": [48, 63, 46, 70]}, {"id": 48, "file": "048_HALL_TO_DINING.webp", "label": "走道回望餐廳與咖啡吧", "camName": "48 | 走道回望餐廳與咖啡吧  /  HALL TO DINING", "zone": "hall", "isHero": false, "isAerial": false, "u": 42.65, "v": 55.21, "angle": -7.8, "x": 2.78, "y": 4.3, "z": 1.32, "lens": 20.0, "design": "", "site": "", "neighbors": [47, 46, 63, 70]}, {"id": 49, "file": "049_PRIMARY_SYMM.webp", "label": "主臥床尾望向落地窗全景", "camName": "49 | 主臥床尾望向落地窗全景  /  PRIMARY WINDOW", "zone": "primary", "isHero": false, "isAerial": false, "u": 33.33, "v": 76.42, "angle": 90.0, "x": 1.55, "y": 2.55, "z": 1.26, "lens": 16.5, "design": "", "site": "", "neighbors": [10, 60, 54, 61]}, {"id": 50, "file": "050_PRIMARY_SEATED.webp", "label": "主臥床側坐姿望向床頭", "camName": "50 | 主臥床側坐姿望向床頭  /  PRIMARY SEATED", "zone": "primary", "isHero": false, "isAerial": false, "u": 25.0, "v": 97.03, "angle": -20.6, "x": 0.45, "y": 0.85, "z": 1.0, "lens": 21.0, "design": "", "site": "", "neighbors": [56, 58, 18, 62]}, {"id": 51, "file": "051_PRIMARY_PENDANT.webp", "label": "主臥球形吊燈與圓弧光縫特寫", "camName": "51 | 主臥球形吊燈與圓弧光縫特寫  /  BEDSIDE PENDANT", "zone": "primary", "isHero": false, "isAerial": false, "u": 31.06, "v": 81.27, "angle": -5.0, "x": 1.25, "y": 2.15, "z": 1.38, "lens": 32.0, "design": "", "site": "", "neighbors": [52, 54, 61, 49]}, {"id": 52, "file": "052_PRIMARY_HEADBOARD.webp", "label": "主臥霧灰床頭板與床頭櫃", "camName": "52 | 主臥霧灰床頭板與床頭櫃  /  GREY HEADBOARD", "zone": "primary", "isHero": false, "isAerial": false, "u": 30.3, "v": 78.85, "angle": 3.2, "x": 1.15, "y": 2.35, "z": 1.02, "lens": 30.0, "design": "", "site": "", "neighbors": [51, 54, 61, 49]}, {"id": 53, "file": "053_PRIMARY_TO_WARD.webp", "label": "主臥窗邊回望衣櫃與梳妝台", "camName": "53 | 主臥窗邊回望衣櫃與梳妝台  /  PRIMARY WARDROBE", "zone": "primary", "isHero": false, "isAerial": false, "u": 37.12, "v": 100.67, "angle": -111.4, "x": 2.05, "y": 0.55, "z": 1.3, "lens": 17.5, "design": "", "site": "", "neighbors": [11, 55, 56, 62]}, {"id": 54, "file": "054_PRIMARY_DIAG_WIN.webp", "label": "主臥衣櫃側斜拍床鋪與窗簾", "camName": "54 | 主臥衣櫃側斜拍床鋪與窗簾  /  PRIMARY DIAGONAL", "zone": "primary", "isHero": false, "isAerial": false, "u": 31.37, "v": 76.01, "angle": 59.1, "x": 1.29, "y": 2.58, "z": 1.29, "lens": 17.0, "design": "", "site": "", "neighbors": [61, 49, 52, 10]}, {"id": 55, "file": "055_PRIMARY_VANITY.webp", "label": "主臥梳妝鏡台與照明特寫", "camName": "55 | 主臥梳妝鏡台與照明特寫  /  DRESSING VANITY", "zone": "primary", "isHero": false, "isAerial": false, "u": 31.06, "v": 89.76, "angle": -85.9, "x": 1.25, "y": 1.45, "z": 1.32, "lens": 28.0, "design": "", "site": "", "neighbors": [62, 51, 58, 52]}, {"id": 56, "file": "056_PRIMARY_CLOSET.webp", "label": "主臥霧灰衣櫃正面立面", "camName": "56 | 主臥霧灰衣櫃正面立面  /  GREY WARDROBE", "zone": "primary", "isHero": false, "isAerial": false, "u": 26.52, "v": 98.24, "angle": -90.0, "x": 0.65, "y": 0.75, "z": 1.32, "lens": 20.0, "design": "", "site": "", "neighbors": [50, 58, 11, 62]}, {"id": 57, "file": "057_PRIMARY_TV_SIDE.webp", "label": "主臥床尾壁掛電視與窗景", "camName": "57 | 主臥床尾壁掛電視與窗景  /  PRIMARY TV SIDE", "zone": "primary", "isHero": false, "isAerial": false, "u": 39.39, "v": 78.85, "angle": 150.3, "x": 2.35, "y": 2.35, "z": 1.25, "lens": 18.0, "design": "", "site": "", "neighbors": [60, 10, 49, 54]}, {"id": 58, "file": "058_PRIMARY_BED_LOW.webp", "label": "主臥低角織品床組層次", "camName": "58 | 主臥低角織品床組層次  /  BEDDING LOW", "zone": "primary", "isHero": false, "isAerial": false, "u": 25.38, "v": 91.58, "angle": -7.1, "x": 0.5, "y": 1.3, "z": 0.91, "lens": 24.0, "design": "", "site": "", "neighbors": [18, 62, 50, 56]}, {"id": 59, "file": "059_PRIMARY_FLOOR_SUN.webp", "label": "主臥漂白橡木地板與窗紗光影", "camName": "59 | 主臥漂白橡木地板與窗紗光影  /  OAK FLOOR & SHEER", "zone": "primary", "isHero": false, "isAerial": false, "u": 25.08, "v": 84.05, "angle": 50.6, "x": 0.46, "y": 1.92, "z": 1.05, "lens": 24.0, "design": "", "site": "", "neighbors": [18, 62, 58, 52]}, {"id": 60, "file": "060_PRIMARY_ENTRY.webp", "label": "主臥進門第一眼視角", "camName": "60 | 主臥進門第一眼視角  /  PRIMARY ENTRY", "zone": "primary", "isHero": false, "isAerial": false, "u": 34.85, "v": 74.61, "angle": 101.0, "x": 1.75, "y": 2.7, "z": 1.36, "lens": 16.0, "design": "", "site": "", "neighbors": [10, 49, 54, 61]}, {"id": 61, "file": "061_PRIMARY_HIGH.webp", "label": "主臥高角俯拍空間佈局", "camName": "61 | 主臥高角俯拍空間佈局  /  PRIMARY HIGH", "zone": "primary", "isHero": false, "isAerial": false, "u": 31.03, "v": 75.79, "angle": 59.8, "x": 1.25, "y": 2.6, "z": 1.58, "lens": 16.0, "design": "", "site": "", "neighbors": [54, 52, 49, 10]}, {"id": 62, "file": "062_PRIMARY_ARC_TOP.webp", "label": "主臥床頭圓弧間接光仰視", "camName": "62 | 主臥床頭圓弧間接光仰視  /  HEADBOARD ARC GLOW", "zone": "primary", "isHero": false, "isAerial": false, "u": 28.03, "v": 88.55, "angle": 9.5, "x": 0.85, "y": 1.55, "z": 1.05, "lens": 24.0, "design": "", "site": "", "neighbors": [55, 58, 59, 18]}, {"id": 63, "file": "063_GUEST_WIDE.webp", "label": "次臥進門全景廣角", "camName": "63 | 次臥進門全景廣角  /  GUEST WIDE", "zone": "guest", "isHero": false, "isAerial": false, "u": 43.18, "v": 45.52, "angle": -157.6, "x": 2.85, "y": 5.1, "z": 1.32, "lens": 15.5, "design": "", "site": "", "neighbors": [70, 69, 12, 67]}, {"id": 64, "file": "064_GUEST_SEATED.webp", "label": "次臥臥榻坐姿望向書桌", "camName": "64 | 次臥臥榻坐姿望向書桌  /  GUEST SEATED", "zone": "guest", "isHero": false, "isAerial": false, "u": 34.09, "v": 32.79, "angle": 122.5, "x": 1.65, "y": 6.15, "z": 1.02, "lens": 20.0, "design": "", "site": "", "neighbors": [66, 68, 67, 65]}, {"id": 65, "file": "065_GUEST_TO_CLOSET.webp", "label": "次臥窗邊回望衣櫃與門扇", "camName": "65 | 次臥窗邊回望衣櫃與門扇  /  GUEST TO CLOSET", "zone": "guest", "isHero": false, "isAerial": false, "u": 25.76, "v": 38.85, "angle": -9.1, "x": 0.55, "y": 5.65, "z": 1.28, "lens": 18.0, "design": "", "site": "", "neighbors": [64, 66, 68, 67]}, {"id": 66, "file": "066_GUEST_DESK_CU.webp", "label": "次臥胡桃木書桌與植栽特寫", "camName": "66 | 次臥胡桃木書桌與植栽特寫  /  GUEST DESK DETAIL", "zone": "guest", "isHero": false, "isAerial": false, "u": 35.61, "v": 40.06, "angle": 158.6, "x": 1.85, "y": 5.55, "z": 1.15, "lens": 28.0, "design": "", "site": "", "neighbors": [68, 64, 67, 69]}, {"id": 67, "file": "067_GUEST_DAYBED_CU.webp", "label": "次臥臥榻與暖灰抱枕特寫", "camName": "67 | 次臥臥榻與暖灰抱枕特寫  /  DAYBED DETAIL", "zone": "guest", "isHero": false, "isAerial": false, "u": 40.15, "v": 43.09, "angle": -139.2, "x": 2.45, "y": 5.3, "z": 1.05, "lens": 24.0, "design": "", "site": "", "neighbors": [69, 68, 70, 63]}, {"id": 68, "file": "068_GUEST_BLINDS.webp", "label": "次臥霧灰木百葉與轉角光", "camName": "68 | 次臥霧灰木百葉與轉角光  /  GUEST BLINDS", "zone": "guest", "isHero": false, "isAerial": false, "u": 38.64, "v": 40.06, "angle": -165.0, "x": 2.25, "y": 5.55, "z": 1.35, "lens": 24.0, "design": "", "site": "", "neighbors": [67, 66, 69, 70]}, {"id": 69, "file": "069_GUEST_LOW.webp", "label": "次臥低角橡木地板與臥榻", "camName": "69 | 次臥低角橡木地板與臥榻  /  GUEST LOW", "zone": "guest", "isHero": false, "isAerial": false, "u": 42.42, "v": 42.48, "angle": -162.5, "x": 2.75, "y": 5.35, "z": 0.78, "lens": 18.0, "design": "", "site": "", "neighbors": [70, 63, 67, 12]}, {"id": 70, "file": "070_GUEST_HIGH.webp", "label": "次臥高角俯拍配置", "camName": "70 | 次臥高角俯拍配置  /  GUEST HIGH", "zone": "guest", "isHero": false, "isAerial": false, "u": 43.18, "v": 44.91, "angle": -156.0, "x": 2.85, "y": 5.15, "z": 2.15, "lens": 16.0, "design": "", "site": "", "neighbors": [63, 69, 12, 67]}, {"id": 71, "file": "071_STUDIO_WIDE.webp", "label": "次臥二門口全景", "camName": "71 | 次臥二門口全景  /  BEDROOM 3 WIDE", "zone": "studio", "isHero": false, "isAerial": false, "u": 50.76, "v": 64.3, "angle": 75.5, "x": 3.85, "y": 3.55, "z": 1.36, "lens": 16.0, "design": "", "site": "", "neighbors": [77, 78, 13, 72]}, {"id": 72, "file": "072_STUDIO_DESK_CU.webp", "label": "次臥二床頭與暖光特寫", "camName": "72 | 次臥二床頭與暖光特寫  /  BED3 HEADBOARD", "zone": "studio", "isHero": false, "isAerial": false, "u": 47.5, "v": 78.48, "angle": 33.9, "x": 3.42, "y": 2.38, "z": 1.12, "lens": 22.0, "design": "", "site": "", "neighbors": [75, 77, 78, 71]}, {"id": 73, "file": "073_STUDIO_CHAIR_POV.webp", "label": "次臥二床側望向衣櫃", "camName": "73 | 次臥二床側望向衣櫃  /  BED3 WARDROBE VIEW", "zone": "studio", "isHero": false, "isAerial": false, "u": 47.73, "v": 91.33, "angle": -50.0, "x": 3.45, "y": 1.32, "z": 1.1, "lens": 18.0, "design": "", "site": "", "neighbors": [76, 75, 72, 74]}, {"id": 74, "file": "074_STUDIO_TO_SHELF.webp", "label": "次臥二窗邊回望衣櫃全景", "camName": "74 | 次臥二窗邊回望衣櫃全景  /  BED3 TO CLOSET", "zone": "studio", "isHero": false, "isAerial": false, "u": 47.5, "v": 98.61, "angle": -62.1, "x": 3.42, "y": 0.72, "z": 1.28, "lens": 16.0, "design": "", "site": "", "neighbors": [76, 73, 75, 72]}, {"id": 75, "file": "075_STUDIO_BLINDS.webp", "label": "次臥二木百葉與床組光影", "camName": "75 | 次臥二木百葉與床組光影  /  BED3 BLINDS", "zone": "studio", "isHero": false, "isAerial": false, "u": 56.82, "v": 79.45, "angle": 115.9, "x": 4.65, "y": 2.3, "z": 1.16, "lens": 20.0, "design": "", "site": "", "neighbors": [72, 73, 77, 78]}, {"id": 76, "file": "076_STUDIO_CABINET.webp", "label": "次臥二霧灰系統衣櫃立面", "camName": "76 | 次臥二霧灰系統衣櫃立面  /  BED3 CLOSET FRONT", "zone": "studio", "isHero": false, "isAerial": false, "u": 47.2, "v": 71.94, "angle": -1.6, "x": 3.38, "y": 2.92, "z": 1.28, "lens": 18.0, "design": "", "site": "", "neighbors": [73, 74, 75, 72]}, {"id": 77, "file": "077_STUDIO_LOW.webp", "label": "次臥二低角床架與地板", "camName": "77 | 次臥二低角床架與地板  /  BED3 LOW", "zone": "studio", "isHero": false, "isAerial": false, "u": 47.95, "v": 74.0, "angle": 57.1, "x": 3.48, "y": 2.75, "z": 0.62, "lens": 18.0, "design": "", "site": "", "neighbors": [78, 71, 13, 72]}, {"id": 78, "file": "078_STUDIO_HIGH.webp", "label": "次臥二高角俯拍配置", "camName": "78 | 次臥二高角俯拍配置  /  BED3 HIGH", "zone": "studio", "isHero": false, "isAerial": false, "u": 47.35, "v": 65.52, "angle": 64.6, "x": 3.4, "y": 3.45, "z": 2.15, "lens": 16.0, "design": "", "site": "", "neighbors": [77, 71, 13, 72]}, {"id": 79, "file": "079_ENSUITE_VANITY.webp", "label": "主衛浴石紋灰浴櫃與面盆", "camName": "79 | 主衛浴石紋灰浴櫃與面盆  /  ENSUITE VANITY", "zone": "bath", "isHero": false, "isAerial": false, "u": 26.52, "v": 66.73, "angle": -171.3, "x": 0.65, "y": 3.35, "z": 1.25, "lens": 22.0, "design": "", "site": "", "neighbors": [81, 80, 14, 82]}, {"id": 80, "file": "080_ENSUITE_SHOWER.webp", "label": "主衛浴玻璃淋浴間與五金", "camName": "80 | 主衛浴玻璃淋浴間與五金  /  ENSUITE SHOWER", "zone": "bath", "isHero": false, "isAerial": false, "u": 28.03, "v": 67.94, "angle": -137.5, "x": 0.85, "y": 3.25, "z": 1.35, "lens": 18.0, "design": "", "site": "", "neighbors": [79, 14, 82, 81]}, {"id": 81, "file": "081_ENSUITE_MIRROR.webp", "label": "主衛浴鏡櫃洗牆暖光特寫", "camName": "81 | 主衛浴鏡櫃洗牆暖光特寫  /  ENSUITE MIRROR", "zone": "bath", "isHero": false, "isAerial": false, "u": 25.76, "v": 64.3, "angle": 175.6, "x": 0.55, "y": 3.55, "z": 1.45, "lens": 24.0, "design": "", "site": "", "neighbors": [79, 80, 82, 14]}, {"id": 82, "file": "082_ENSUITE_LOW.webp", "label": "主衛浴低角石磚與浴櫃全貌", "camName": "82 | 主衛浴低角石磚與浴櫃全貌  /  ENSUITE LOW", "zone": "bath", "isHero": false, "isAerial": false, "u": 30.15, "v": 66.61, "angle": -160.6, "x": 1.13, "y": 3.36, "z": 0.92, "lens": 16.0, "design": "", "site": "", "neighbors": [14, 80, 79, 81]}, {"id": 83, "file": "083_BATH_WIDE.webp", "label": "客衛浴進門廣角全覽", "camName": "83 | 客衛浴進門廣角全覽  /  GUEST BATH WIDE", "zone": "bath", "isHero": false, "isAerial": false, "u": 51.52, "v": 46.12, "angle": -70.6, "x": 3.95, "y": 5.05, "z": 1.35, "lens": 15.0, "design": "", "site": "", "neighbors": [15, 85, 84, 46]}, {"id": 84, "file": "084_BATH_VANITY.webp", "label": "客衛浴面盆與鏡櫃特寫", "camName": "84 | 客衛浴面盆與鏡櫃特寫  /  BATH VANITY", "zone": "bath", "isHero": false, "isAerial": false, "u": 51.52, "v": 36.42, "angle": 26.6, "x": 3.95, "y": 5.85, "z": 1.32, "lens": 22.0, "design": "", "site": "", "neighbors": [85, 83, 15, 12]}, {"id": 85, "file": "085_BATH_SHOWER.webp", "label": "客衛浴淋浴玻璃與灰石牆", "camName": "85 | 客衛浴淋浴玻璃與灰石牆  /  BATH SHOWER", "zone": "bath", "isHero": false, "isAerial": false, "u": 53.03, "v": 41.27, "angle": -78.7, "x": 4.15, "y": 5.45, "z": 1.35, "lens": 19.0, "design": "", "site": "", "neighbors": [84, 83, 15, 12]}, {"id": 86, "file": "086_TERRACE_SEAT.webp", "label": "前陽台休閒茶座特寫", "camName": "86 | 前陽台休閒茶座特寫  /  TERRACE SEAT", "zone": "balcony", "isHero": false, "isAerial": false, "u": 67.42, "v": 109.52, "angle": 18.7, "x": 6.05, "y": -0.18, "z": 1.08, "lens": 26.0, "design": "", "site": "", "neighbors": [88, 16, 87, 30]}, {"id": 87, "file": "087_TERRACE_TO_LIVING.webp", "label": "前陽台回望客廳落地窗", "camName": "87 | 前陽台回望客廳落地窗  /  TERRACE TO LIVING", "zone": "balcony", "isHero": false, "isAerial": false, "u": 74.47, "v": 112.36, "angle": -121.7, "x": 6.98, "y": -0.41, "z": 1.26, "lens": 18.0, "design": "", "site": "", "neighbors": [86, 88, 16, 40]}, {"id": 88, "file": "088_TERRACE_LOW.webp", "label": "前陽台低角欄杆與戶外景致", "camName": "88 | 前陽台低角欄杆與戶外景致  /  TERRACE LOW", "zone": "balcony", "isHero": false, "isAerial": false, "u": 65.15, "v": 109.15, "angle": 18.0, "x": 5.75, "y": -0.15, "z": 0.88, "lens": 18.0, "design": "", "site": "", "neighbors": [16, 86, 87, 30]}, {"id": 89, "file": "089_UTILITY_CLEAN.webp", "label": "工作陽台洗烘機完整視角", "camName": "89 | 工作陽台洗烘機完整視角  /  UTILITY CLEAN", "zone": "balcony", "isHero": false, "isAerial": false, "u": 41.67, "v": 14.97, "angle": 175.7, "x": 2.65, "y": 7.62, "z": 1.02, "lens": 18.0, "design": "", "site": "", "neighbors": [17, 90, 44, 64]}, {"id": 90, "file": "090_UTILITY_DETAIL.webp", "label": "工作陽台洗烘機與掛桿近景", "camName": "90 | 工作陽台洗烘機與掛桿近景  /  UTILITY DETAIL", "zone": "balcony", "isHero": false, "isAerial": false, "u": 38.79, "v": 15.82, "angle": -177.4, "x": 2.27, "y": 7.55, "z": 1.35, "lens": 24.0, "design": "", "site": "", "neighbors": [89, 17, 64, 44]}, {"id": 91, "file": "091_PLAN_ORTHO_TOP.webp", "label": "正投影全室彩色平面圖", "camName": "91 | 正投影全室彩色平面圖  /  ORTHO FLOOR PLAN", "zone": "aerial", "isHero": false, "isAerial": true, "u": 50.0, "v": 50.0, "angle": 0.0, "x": 3.75, "y": 4.73, "z": 18.0, "lens": 50.0, "design": "", "site": "", "neighbors": [1, 92, 93, 94]}, {"id": 92, "file": "092_AERIAL_SE.webp", "label": "剖牆鳥瞰・東南 45°", "camName": "92 | 剖牆鳥瞰・東南 45°  /  AERIAL SE", "zone": "aerial", "isHero": false, "isAerial": true, "u": 131.44, "v": 186.12, "angle": -133.9, "x": 14.5, "y": -6.5, "z": 15.0, "lens": 32.0, "design": "", "site": "", "neighbors": [1, 91, 93, 94]}, {"id": 93, "file": "093_AERIAL_SW.webp", "label": "剖牆鳥瞰・西南 45°", "camName": "93 | 剖牆鳥瞰・西南 45°  /  AERIAL SW", "zone": "aerial", "isHero": false, "isAerial": true, "u": -35.23, "v": 186.12, "angle": -44.5, "x": -7.5, "y": -6.5, "z": 15.0, "lens": 32.0, "design": "", "site": "", "neighbors": [1, 91, 92, 94]}, {"id": 94, "file": "094_AERIAL_NE.webp", "label": "剖牆鳥瞰・東北 45°", "camName": "94 | 剖牆鳥瞰・東北 45°  /  AERIAL NE", "zone": "aerial", "isHero": false, "isAerial": true, "u": 131.44, "v": -86.61, "angle": 133.2, "x": 14.5, "y": 16.0, "z": 15.0, "lens": 32.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}, {"id": 95, "file": "095_AERIAL_NW.webp", "label": "剖牆鳥瞰・西北 45°", "camName": "95 | 剖牆鳥瞰・西北 45°  /  AERIAL NW", "zone": "aerial", "isHero": false, "isAerial": true, "u": -35.23, "v": -86.61, "angle": 45.3, "x": -7.5, "y": 16.0, "z": 15.0, "lens": 32.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}, {"id": 96, "file": "096_AERIAL_PUBLIC.webp", "label": "剖牆局部・公區客餐廳玄關", "camName": "96 | 剖牆局部・公區客餐廳玄關  /  AERIAL PUBLIC ZONE", "zone": "aerial", "isHero": false, "isAerial": true, "u": 108.71, "v": 129.15, "angle": -126.3, "x": 11.5, "y": -1.8, "z": 9.5, "lens": 36.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}, {"id": 97, "file": "097_AERIAL_PRIMARY.webp", "label": "剖牆局部・主臥套房與主衛", "camName": "97 | 剖牆局部・主臥套房與主衛  /  AERIAL PRIMARY", "zone": "aerial", "isHero": false, "isAerial": true, "u": -2.65, "v": 143.7, "angle": -49.0, "x": -3.2, "y": -3.0, "z": 8.5, "lens": 36.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}, {"id": 98, "file": "098_AERIAL_STUDIO_GST.webp", "label": "剖牆局部・書房次臥與客衛", "camName": "98 | 剖牆局部・書房次臥與客衛  /  AERIAL STUDIO GUEST", "zone": "aerial", "isHero": false, "isAerial": true, "u": 40.53, "v": 137.64, "angle": -87.6, "x": 2.5, "y": -2.5, "z": 9.5, "lens": 34.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}, {"id": 99, "file": "099_AERIAL_KITCHEN.webp", "label": "剖牆局部・餐廚與工作陽台", "camName": "99 | 剖牆局部・餐廚與工作陽台  /  AERIAL KITCHEN", "zone": "aerial", "isHero": false, "isAerial": true, "u": 57.95, "v": -68.42, "angle": 93.3, "x": 4.8, "y": 14.5, "z": 9.5, "lens": 36.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}, {"id": 100, "file": "100_AERIAL_ISO_LOW.webp", "label": "剖牆低空大透視全景", "camName": "100 | 剖牆低空大透視全景  /  AERIAL LOW ISO", "zone": "aerial", "isHero": false, "isAerial": true, "u": 118.56, "v": 170.36, "angle": -132.6, "x": 12.8, "y": -5.2, "z": 9.8, "lens": 28.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}],
+  },
+  "std": {
+    dir: "renders_slategrey",
+    subtitle: "目前檢視：二房＋電競書房版（D5-7F-SlateGrey.blend）",
+    views: [{"id": 1, "file": "001_HOME.webp", "label": "全室鳥瞰", "camName": "01 | 全室鳥瞰  /  HOME", "zone": "aerial", "isHero": true, "isAerial": true, "u": 64.76, "v": 179.58, "angle": -100.8, "x": 5.7, "y": -5.96, "z": 26.86, "lens": 18.0, "design": "三房、兩衛與兩座陽台都留在原位。客餐廳用銀灰石紋磚，從臥室走道起改鋪煙灰木地板。", "site": "右上方為玄關，圖面下方是西向前陽台。鳥瞰時隱藏部分牆體、頂面與高櫃。", "neighbors": [91, 92, 93, 94]}, {"id": 2, "file": "002_ENTRY.webp", "label": "玄關", "camName": "02 | 玄關  /  ENTRY", "zone": "entry", "isHero": true, "isAerial": false, "u": 78.86, "v": 24.3, "angle": -85.4, "x": 7.56, "y": 6.85, "z": 1.35, "lens": 14.5, "design": "大門正對面配置整面 219 cm 懸浮深石紋灰鞋櫃（35 cm 精準深度保留 114.5 cm 開門淨距），採五門對稱、中段霧白石英石暖光壁龕與底部 18 cm 懸浮燈帶。", "site": "右側穿鞋凳與電箱下方留白位整合掃拖機器人自動集塵基座，完全避開分電箱檢修門與開關。", "neighbors": [19, 3, 21, 20]}, {"id": 3, "file": "003_OPEN_PLAN.webp", "label": "從餐廳望向客廳", "camName": "03 | 從餐廳望向客廳  /  OPEN PLAN", "zone": "lounge", "isHero": true, "isAerial": false, "u": 76.35, "v": 24.5, "angle": 95.9, "x": 7.23, "y": 6.83, "z": 1.31, "lens": 19.6, "design": "石墨灰咖啡櫃與炭黑電視櫃隔著餐桌相望。淺灰石紋磚一路鋪向西窗，串起客餐廳。", "site": "小直徑黑色吊燈降低視覺重量。燈位要配合餐桌中心，避免停在座位上方。", "neighbors": [21, 19, 2, 22]}, {"id": 4, "file": "004_LOUNGE.webp", "label": "客廳", "camName": "04 | 客廳  /  LOUNGE", "zone": "lounge", "isHero": true, "isAerial": false, "u": 72.27, "v": 43.88, "angle": 87.4, "x": 6.69, "y": 5.24, "z": 1.28, "lens": 18.3, "design": "淺灰地毯襯出鴿灰布沙發，兩側深色窗簾收在窗邊。白紗柔化西曬，茶几換成黑色圓柱腳。", "site": "兩牆間約 316 公分。茶几與低櫃相距約 102 公分，留給通往前陽台的動線。", "neighbors": [27, 26, 39, 36]}, {"id": 5, "file": "005_MEDIA.webp", "label": "電視牆", "camName": "05 | 電視牆  /  MEDIA", "zone": "lounge", "isHero": true, "isAerial": false, "u": 82.23, "v": 63.52, "angle": 151.3, "x": 8.0, "y": 3.62, "z": 1.25, "lens": 22.5, "design": "電視牆改成細灰紋白石，窗邊只留一小段黑格柵。下方炭黑懸浮櫃和 75 吋電視連成一組。", "site": "櫃體沿牆懸浮，聲霸放在檯面。電視顯示靜態時鐘，可在模型的 03F 集合關閉。", "neighbors": [37, 33, 31, 28]}, {"id": 6, "file": "006_DINING.webp", "label": "四人餐廳", "camName": "06 | 四人餐廳  /  DINING", "zone": "dining", "isHero": true, "isAerial": false, "u": 62.06, "v": 56.19, "angle": -31.9, "x": 5.34, "y": 4.22, "z": 1.32, "lens": 17.6, "design": "灰白桌面配四張炭灰布椅。薄盤吊燈、餐椅細腳和廚房拉門框都用霧黑，讓線條彼此呼應。", "site": "餐桌約 140 × 78 公分。靠走道一側，椅背到牆約 68 公分，先放樣試拉椅子。", "neighbors": [45, 23, 34, 36]}, {"id": 7, "file": "007_COFFEE.webp", "label": "咖啡吧", "camName": "07 | 咖啡吧  /  COFFEE", "zone": "dining", "isHero": true, "isAerial": false, "u": 74.95, "v": 60.62, "angle": -49.3, "x": 7.04, "y": 3.85, "z": 1.42, "lens": 26.0, "design": "石墨灰抽屜上方鋪淺灰石材。煙燻玻璃後方保留層板燈，咖啡機旁的空檯面可以備餐。", "site": "櫃寬約 164 公分，咖啡機插座為新增提案。請核對插頭深度和上方加水高度。", "neighbors": [37, 33, 24, 38]}, {"id": 8, "file": "008_KITCHEN.webp", "label": "廚房", "camName": "08 | 廚房  /  KITCHEN", "zone": "kitchen", "isHero": true, "isAerial": false, "u": 71.08, "v": 9.13, "angle": -159.6, "x": 6.53, "y": 8.1, "z": 1.35, "lens": 19.9, "design": "依實景照片還原建商白色亮面廚具：斜背式黑玻油煙機配外露不鏽鋼煙罩、三門白吊櫃、落地式黑玻烘碗機與廚下淨水龍頭；水槽右側（藍圈）配置 74 cm 霧炭灰變頻多門冰箱，對面入口側（紅圈）嵌入白色雙層電器高櫃。", "site": "電器高櫃對齊 DWG 專迴插座（FL+140cm 微波蒸烤爐／FL+90cm 炊飯器抽盤配 IH 電子鍋與氣炸鍋）；廚房門內開後距冰箱保留 69 cm 淨距。", "neighbors": [41, 42, 20, 43]}, {"id": 9, "file": "009_HALL.webp", "label": "臥室走道", "camName": "09 | 臥室走道  /  HALL", "zone": "hall", "isHero": true, "isAerial": false, "u": 68.85, "v": 55.12, "angle": 180.0, "x": 6.24, "y": 4.31, "z": 1.31, "lens": 26.0, "design": "依 DWG 校正門扇配置：右側為客衛浴與次臥 2 扇門、左側為電競工作室門，走道正盡頭為主臥房門（鉸鏈在北、向西內開進主臥玄關）。", "site": "進主臥門後即見圓弧暖光端景牆與主衛浴門，兼顧公私領域隱私與走道視覺收斂。", "neighbors": [36, 34, 45, 38]}, {"id": 10, "file": "010_PRIMARY.webp", "label": "主臥", "camName": "10 | 主臥  /  PRIMARY", "zone": "primary", "isHero": true, "isAerial": false, "u": 34.36, "v": 75.48, "angle": 98.6, "x": 1.69, "y": 2.63, "z": 1.28, "lens": 15.4, "design": "靠窗用炭灰布簾和白紗分層遮光。床頭與床尾毯選用深灰，保留淺色棉被和枕套的織紋。", "site": "主要睡眠區約 310 × 290 公分，未含入口。床尾掛電視需另確認電源和訊號走線。", "neighbors": [60, 49, 54, 61]}, {"id": 11, "file": "011_DRESSING.webp", "label": "主臥衣櫃與鏡台", "camName": "11 | 主臥衣櫃與鏡台  /  DRESSING", "zone": "primary", "isHero": true, "isAerial": false, "u": 30.87, "v": 104.64, "angle": -90.9, "x": 1.22, "y": 0.22, "z": 1.32, "lens": 17.0, "design": "主臥衣櫃與梳妝鏡台維持中霧面柔灰烤漆，東北側內凹角位精準嵌入霧鏡玻璃電子衣櫥（LG Styler 尺寸），梳妝檯面配置吹風機立座。", "site": "電子衣櫥完全退讓於主臥入口與主衛浴動線之外，不干涉任何門片開合。", "neighbors": [56, 53, 50, 55]}, {"id": 12, "file": "012_GUEST.webp", "label": "次臥兼客房", "camName": "12 | 次臥兼客房  /  GUEST", "zone": "guest", "isHero": true, "isAerial": false, "u": 45.01, "v": 43.09, "angle": -165.0, "x": 3.09, "y": 5.3, "z": 1.26, "lens": 16.3, "design": "床頭用淺灰圓角飾板，窗邊改用煙灰百葉。書桌靠牆擺，圓凳可以推回桌下。", "site": "房間約 350 × 188 公分，桌緣距床架僅約 42 公分。若常用書桌，建議改折疊式。", "neighbors": [70, 63, 69, 67]}, {"id": 13, "file": "013_STUDIO.webp", "label": "電競工作室", "camName": "13 | 電競工作室  /  STUDIO", "zone": "studio", "isHero": true, "isAerial": false, "u": 50.83, "v": 63.42, "angle": 76.7, "x": 3.86, "y": 3.62, "z": 1.31, "lens": 17.8, "design": "石墨灰吊櫃下方搭配灰泥背板和深灰升降桌。窗戶在螢幕側邊，用百葉調整日照與反光。", "site": "房間約 190 × 326 公分，桌寬 180 公分。可在模型內測試桌面從 76.8 到 120 公分的變化。", "neighbors": [71, 77, 78, 72]}, {"id": 14, "file": "014_EN_SUITE.webp", "label": "主衛浴", "camName": "14 | 主衛浴  /  EN SUITE", "zone": "bath", "isHero": true, "isAerial": false, "u": 29.61, "v": 69.22, "angle": -142.1, "x": 1.06, "y": 3.14, "z": 1.38, "lens": 14.2, "design": "以灰白石紋磚搭配黑染木浴櫃，檯面保留白色。鏡櫃上下補光，淋浴區維持透光。", "site": "主衛照片的左右配置與圖面有別。本版沿用 DWG，請依交屋現況核對門向及排水。", "neighbors": [82, 80, 79, 81]}, {"id": 15, "file": "015_BATH.webp", "label": "客衛浴", "camName": "15 | 客衛浴  /  BATH", "zone": "bath", "isHero": true, "isAerial": false, "u": 51.08, "v": 47.22, "angle": -71.0, "x": 3.89, "y": 4.96, "z": 1.36, "lens": 14.9, "design": "洗手台和馬桶在同一側，淋浴間留在最內側。牆磚選淺灰，地面與浴櫃逐層加深。", "site": "保留原管道間。窗戶、暖風機檢修口與鏡櫃高度需核對現況。", "neighbors": [83, 85, 84, 46]}, {"id": 16, "file": "016_TERRACE.webp", "label": "前陽台", "camName": "16 | 前陽台  /  TERRACE", "zone": "balcony", "isHero": true, "isAerial": false, "u": 64.13, "v": 107.88, "angle": 18.5, "x": 5.61, "y": -0.05, "z": 1.23, "lens": 17.1, "design": "灰色坐凳與圓桌靠側牆擺放，讓出進出陽台的位置。桌面延續客廳茶几的灰白石紋。", "site": "平面內框約 224 × 120 公分。外景為示意，活動家具需避開水龍頭和落水口。", "neighbors": [88, 86, 87, 30]}, {"id": 17, "file": "017_UTILITY.webp", "label": "工作陽台", "camName": "17 | 工作陽台  /  UTILITY", "zone": "balcony", "isHero": true, "isAerial": false, "u": 42.95, "v": 16.42, "angle": -178.4, "x": 2.82, "y": 7.5, "z": 1.32, "lens": 17.5, "design": "深灰層板集中放洗衣用品，白色洗烘機靠牆疊放。沿用灰色外牆磚與黑色門框。", "site": "洗烘機疊放、冷氣室外機及熱水器管線均需核對。保留開門、排水與維修空間。", "neighbors": [89, 90, 44, 64]}, {"id": 18, "file": "018_BED_WALL.webp", "label": "主臥床頭", "camName": "18 | 主臥床頭  /  BED WALL", "zone": "primary", "isHero": true, "isAerial": false, "u": 23.58, "v": 88.22, "angle": -0.1, "x": 0.26, "y": 1.58, "z": 1.3, "lens": 22.8, "design": "深灰橫紋床頭板襯托淺灰色寢具。間接光沿背牆上緣和右上圓角延伸，左側掛一盞黑桿玻璃球燈。", "site": "圓角是薄飾板的造型，保留原隔牆。施工前確認側邊窗簾、燈槽與床頭開關的位置。", "neighbors": [58, 59, 62, 50]}, {"id": 19, "file": "019_ENTRY_BENCH.webp", "label": "玄關座凳與掛勾低角", "camName": "19 | 玄關座凳與掛勾低角  /  ENTRY BENCH", "zone": "entry", "isHero": false, "isAerial": false, "u": 77.5, "v": 23.45, "angle": -36.7, "x": 7.38, "y": 6.92, "z": 0.92, "lens": 18.0, "design": "", "site": "", "neighbors": [2, 3, 21, 20]}, {"id": 20, "file": "020_ENTRY_TO_LIVING.webp", "label": "玄關望向餐廚與客廳景深", "camName": "20 | 玄關望向餐廚與客廳景深  /  ENTRY VISTA", "zone": "entry", "isHero": false, "isAerial": false, "u": 79.32, "v": 13.39, "angle": 99.2, "x": 7.62, "y": 7.75, "z": 1.38, "lens": 18.0, "design": "", "site": "", "neighbors": [19, 2, 3, 21]}, {"id": 21, "file": "021_OPEN_HIGH.webp", "label": "餐客廳高眼位全景", "camName": "21 | 餐客廳高眼位全景  /  OPEN PLAN HIGH", "zone": "lounge", "isHero": false, "isAerial": false, "u": 75.76, "v": 25.52, "angle": 96.9, "x": 7.15, "y": 6.75, "z": 1.85, "lens": 17.5, "design": "", "site": "", "neighbors": [3, 19, 2, 22]}, {"id": 22, "file": "022_DINING_SEATED.webp", "label": "餐桌入座望向客廳", "camName": "22 | 餐桌入座望向客廳  /  DINING SEATED", "zone": "dining", "isHero": false, "isAerial": false, "u": 73.11, "v": 32.79, "angle": 93.8, "x": 6.8, "y": 6.15, "z": 1.05, "lens": 20.0, "design": "", "site": "", "neighbors": [39, 27, 21, 3]}, {"id": 23, "file": "023_DINING_TABLE_CU.webp", "label": "霧白石餐桌與吊燈斜角", "camName": "23 | 霧白石餐桌與吊燈斜角  /  DINING DETAIL", "zone": "dining", "isHero": false, "isAerial": false, "u": 64.39, "v": 49.76, "angle": -30.3, "x": 5.65, "y": 4.75, "z": 1.35, "lens": 26.0, "design": "", "site": "", "neighbors": [6, 45, 25, 36]}, {"id": 24, "file": "024_DINING_GLASS_DOOR.webp", "label": "餐桌與廚房黑框玻璃門", "camName": "24 | 餐桌與廚房黑框玻璃門  /  DINING & GLASS DOOR", "zone": "dining", "isHero": false, "isAerial": false, "u": 78.79, "v": 52.18, "angle": -122.0, "x": 7.55, "y": 4.55, "z": 1.32, "lens": 20.0, "design": "", "site": "", "neighbors": [26, 7, 37, 27]}, {"id": 25, "file": "025_COFFEE_FRONT.webp", "label": "咖啡吧正面立面全覽", "camName": "25 | 咖啡吧正面立面全覽  /  COFFEE FRONT", "zone": "dining", "isHero": false, "isAerial": false, "u": 64.39, "v": 41.27, "angle": 0.0, "x": 5.65, "y": 5.45, "z": 1.35, "lens": 22.0, "design": "", "site": "", "neighbors": [23, 27, 39, 6]}, {"id": 26, "file": "026_COFFEE_ESPRESSO.webp", "label": "咖啡吧義式機與展示櫃特寫", "camName": "26 | 咖啡吧義式機與展示櫃特寫  /  COFFEE BAR DETAIL", "zone": "dining", "isHero": false, "isAerial": false, "u": 74.24, "v": 48.55, "angle": -34.7, "x": 6.95, "y": 4.85, "z": 1.35, "lens": 32.0, "design": "", "site": "", "neighbors": [27, 24, 4, 7]}, {"id": 27, "file": "027_COFFEE_VITRINE.webp", "label": "咖啡吧煙燻玻璃吊櫃仰角", "camName": "27 | 咖啡吧煙燻玻璃吊櫃仰角  /  VITRINE GLOW", "zone": "dining", "isHero": false, "isAerial": false, "u": 72.73, "v": 44.91, "angle": -14.9, "x": 6.75, "y": 5.15, "z": 1.15, "lens": 26.0, "design": "", "site": "", "neighbors": [4, 26, 24, 22]}, {"id": 28, "file": "028_SOFA_POV_TV.webp", "label": "沙發坐姿正視電視牆", "camName": "28 | 沙發坐姿正視電視牆  /  SOFA POV TV", "zone": "lounge", "isHero": false, "isAerial": false, "u": 78.03, "v": 78.85, "angle": 180.0, "x": 7.45, "y": 2.35, "z": 1.02, "lens": 22.0, "design": "", "site": "", "neighbors": [31, 32, 33, 40]}, {"id": 29, "file": "029_LOUNGE_TO_DINING.webp", "label": "客廳回望餐廳與咖啡吧大景", "camName": "29 | 客廳回望餐廳與咖啡吧大景  /  LOUNGE TO DINING", "zone": "lounge", "isHero": false, "isAerial": false, "u": 71.21, "v": 92.18, "angle": -85.9, "x": 6.55, "y": 1.25, "z": 1.34, "lens": 18.0, "design": "", "site": "", "neighbors": [30, 32, 40, 28]}, {"id": 30, "file": "030_LOUNGE_DIAGONAL.webp", "label": "客廳對角望向沙發與餐區", "camName": "30 | 客廳對角望向沙發與餐區  /  LOUNGE DIAGONAL", "zone": "lounge", "isHero": false, "isAerial": false, "u": 65.15, "v": 92.18, "angle": -58.8, "x": 5.75, "y": 1.25, "z": 1.32, "lens": 17.5, "design": "", "site": "", "neighbors": [29, 32, 35, 40]}, {"id": 31, "file": "031_MEDIA_CENTER.webp", "label": "雲紋白石電視牆正立面", "camName": "31 | 雲紋白石電視牆正立面  /  MEDIA CENTER", "zone": "lounge", "isHero": false, "isAerial": false, "u": 78.79, "v": 78.85, "angle": 180.0, "x": 7.55, "y": 2.35, "z": 1.26, "lens": 20.0, "design": "", "site": "", "neighbors": [28, 32, 33, 40]}, {"id": 32, "file": "032_MEDIA_SLATS_GLOW.webp", "label": "炭黑直格柵與暖側光特寫", "camName": "32 | 炭黑直格柵與暖側光特寫  /  SLATS GLOW", "zone": "lounge", "isHero": false, "isAerial": false, "u": 74.24, "v": 82.48, "angle": 145.5, "x": 6.95, "y": 2.05, "z": 1.38, "lens": 30.0, "design": "", "site": "", "neighbors": [28, 31, 29, 40]}, {"id": 33, "file": "033_MEDIA_CONSOLE.webp", "label": "石紋灰懸浮電視櫃與聲霸低角", "camName": "33 | 石紋灰懸浮電視櫃與聲霸低角  /  CONSOLE DETAIL", "zone": "lounge", "isHero": false, "isAerial": false, "u": 75.76, "v": 67.33, "angle": 144.5, "x": 7.15, "y": 3.3, "z": 0.72, "lens": 28.0, "design": "", "site": "", "neighbors": [37, 38, 7, 5]}, {"id": 34, "file": "034_SOFA_RUG_LOW.webp", "label": "淺灰沙發與羊毛地毯低角", "camName": "34 | 淺灰沙發與羊毛地毯低角  /  SOFA & RUG LOW", "zone": "lounge", "isHero": false, "isAerial": false, "u": 66.67, "v": 55.82, "angle": 51.0, "x": 5.95, "y": 4.25, "z": 0.82, "lens": 21.0, "design": "", "site": "", "neighbors": [36, 9, 45, 38]}, {"id": 35, "file": "035_COFFEE_TABLE_CU.webp", "label": "胡桃木圓茶几與黑腳特寫", "camName": "35 | 胡桃木圓茶几與黑腳特寫  /  COFFEE TABLE DETAIL", "zone": "lounge", "isHero": false, "isAerial": false, "u": 67.42, "v": 69.15, "angle": 48.2, "x": 6.05, "y": 3.15, "z": 0.92, "lens": 34.0, "design": "", "site": "", "neighbors": [38, 34, 33, 36]}, {"id": 36, "file": "036_LOUNGE_CURTAIN.webp", "label": "客廳落地紗簾柔光與沙發", "camName": "36 | 客廳落地紗簾柔光與沙發  /  SHEER DAYLIGHT", "zone": "lounge", "isHero": false, "isAerial": false, "u": 67.42, "v": 54.61, "angle": 70.1, "x": 6.05, "y": 4.35, "z": 1.3, "lens": 20.0, "design": "", "site": "", "neighbors": [34, 9, 45, 38]}, {"id": 37, "file": "037_LOUNGE_TO_HALL.webp", "label": "客廳斜望臥室走道弧角端景", "camName": "37 | 客廳斜望臥室走道弧角端景  /  LOUNGE TO HALL", "zone": "lounge", "isHero": false, "isAerial": false, "u": 78.79, "v": 59.45, "angle": -176.3, "x": 7.55, "y": 3.95, "z": 1.3, "lens": 24.0, "design": "", "site": "", "neighbors": [5, 33, 7, 24]}, {"id": 38, "file": "038_CEILING_COVE.webp", "label": "公區天花燈帶與薄盤吊燈仰角", "camName": "38 | 公區天花燈帶與薄盤吊燈仰角  /  CEILING COVE", "zone": "lounge", "isHero": false, "isAerial": false, "u": 70.45, "v": 63.09, "angle": -75.3, "x": 6.45, "y": 3.65, "z": 1.05, "lens": 18.0, "design": "", "site": "", "neighbors": [35, 34, 33, 36]}, {"id": 39, "file": "039_KITCHEN_SLIDER.webp", "label": "廚房黑框細格玻璃拉門近景", "camName": "39 | 廚房黑框細格玻璃拉門近景  /  GLASS SLIDING DOOR", "zone": "kitchen", "isHero": false, "isAerial": false, "u": 69.7, "v": 36.42, "angle": -105.9, "x": 6.35, "y": 5.85, "z": 1.32, "lens": 22.0, "design": "", "site": "", "neighbors": [22, 4, 25, 27]}, {"id": 40, "file": "040_PUBLIC_WIDE.webp", "label": "公區南端超廣角全景", "camName": "40 | 公區南端超廣角全景  /  PUBLIC WIDE", "zone": "lounge", "isHero": false, "isAerial": false, "u": 80.3, "v": 94.0, "angle": -106.9, "x": 7.75, "y": 1.1, "z": 1.42, "lens": 16.0, "design": "", "site": "", "neighbors": [29, 32, 31, 28]}, {"id": 41, "file": "041_KITCHEN_LOW.webp", "label": "廚房檯面與吊櫃底燈低角", "camName": "41 | 廚房檯面與吊櫃底燈低角  /  KITCHEN COUNTER", "zone": "kitchen", "isHero": false, "isAerial": false, "u": 68.94, "v": 8.55, "angle": -156.3, "x": 6.25, "y": 8.15, "z": 1.08, "lens": 22.0, "design": "", "site": "", "neighbors": [8, 42, 43, 20]}, {"id": 42, "file": "042_KITCHEN_HOB.webp", "label": "廚房瓦斯爐與抽油煙機特寫", "camName": "42 | 廚房瓦斯爐與抽油煙機特寫  /  KITCHEN HOB", "zone": "kitchen", "isHero": false, "isAerial": false, "u": 60.61, "v": 8.55, "angle": -137.9, "x": 5.15, "y": 8.15, "z": 1.32, "lens": 28.0, "design": "", "site": "", "neighbors": [43, 41, 44, 8]}, {"id": 43, "file": "043_KITCHEN_SINK.webp", "label": "廚房水槽與備餐檯細節", "camName": "43 | 廚房水槽與備餐檯細節  /  KITCHEN SINK", "zone": "kitchen", "isHero": false, "isAerial": false, "u": 56.06, "v": 8.55, "angle": -42.0, "x": 4.55, "y": 8.15, "z": 1.32, "lens": 28.0, "design": "", "site": "", "neighbors": [44, 42, 41, 8]}, {"id": 44, "file": "044_KITCHEN_TO_DINING.webp", "label": "廚房回望玻璃門與餐廳", "camName": "44 | 廚房回望玻璃門與餐廳  /  KITCHEN TO DINING", "zone": "kitchen", "isHero": false, "isAerial": false, "u": 52.27, "v": 6.12, "angle": -2.4, "x": 4.05, "y": 8.35, "z": 1.34, "lens": 19.0, "design": "", "site": "", "neighbors": [43, 42, 41, 17]}, {"id": 45, "file": "045_HALL_HIGH.webp", "label": "臥室走道高眼位縱深", "camName": "45 | 臥室走道高眼位縱深  /  HALLWAY HIGH", "zone": "hall", "isHero": false, "isAerial": false, "u": 64.39, "v": 55.21, "angle": 180.0, "x": 5.65, "y": 4.3, "z": 1.82, "lens": 22.0, "design": "", "site": "", "neighbors": [34, 6, 9, 36]}, {"id": 46, "file": "046_HALL_ARCH_MID.webp", "label": "走道中段近看弧角端景", "camName": "46 | 走道中段近看弧角端景  /  HALLWAY ARCH MID", "zone": "hall", "isHero": false, "isAerial": false, "u": 50.76, "v": 55.21, "angle": 180.0, "x": 3.85, "y": 4.3, "z": 1.28, "lens": 18.0, "design": "", "site": "", "neighbors": [15, 13, 48, 83]}, {"id": 47, "file": "047_HALL_ARCH_LOW.webp", "label": "走道弧角端景暖光低角特寫", "camName": "47 | 走道弧角端景暖光低角特寫  /  ARCH GLOW DETAIL", "zone": "hall", "isHero": false, "isAerial": false, "u": 39.92, "v": 55.45, "angle": 173.1, "x": 2.42, "y": 4.28, "z": 1.16, "lens": 14.0, "design": "", "site": "", "neighbors": [48, 63, 46, 70]}, {"id": 48, "file": "048_HALL_TO_DINING.webp", "label": "走道回望餐廳與咖啡吧", "camName": "48 | 走道回望餐廳與咖啡吧  /  HALL TO DINING", "zone": "hall", "isHero": false, "isAerial": false, "u": 42.65, "v": 55.21, "angle": -7.8, "x": 2.78, "y": 4.3, "z": 1.32, "lens": 20.0, "design": "", "site": "", "neighbors": [47, 46, 63, 70]}, {"id": 49, "file": "049_PRIMARY_SYMM.webp", "label": "主臥床尾望向落地窗全景", "camName": "49 | 主臥床尾望向落地窗全景  /  PRIMARY WINDOW", "zone": "primary", "isHero": false, "isAerial": false, "u": 33.33, "v": 76.42, "angle": 90.0, "x": 1.55, "y": 2.55, "z": 1.26, "lens": 16.5, "design": "", "site": "", "neighbors": [10, 60, 54, 61]}, {"id": 50, "file": "050_PRIMARY_SEATED.webp", "label": "主臥床側坐姿望向床頭", "camName": "50 | 主臥床側坐姿望向床頭  /  PRIMARY SEATED", "zone": "primary", "isHero": false, "isAerial": false, "u": 25.0, "v": 97.03, "angle": -20.6, "x": 0.45, "y": 0.85, "z": 1.0, "lens": 21.0, "design": "", "site": "", "neighbors": [56, 58, 18, 62]}, {"id": 51, "file": "051_PRIMARY_PENDANT.webp", "label": "主臥球形吊燈與圓弧光縫特寫", "camName": "51 | 主臥球形吊燈與圓弧光縫特寫  /  BEDSIDE PENDANT", "zone": "primary", "isHero": false, "isAerial": false, "u": 31.06, "v": 81.27, "angle": -5.0, "x": 1.25, "y": 2.15, "z": 1.38, "lens": 32.0, "design": "", "site": "", "neighbors": [52, 54, 61, 49]}, {"id": 52, "file": "052_PRIMARY_HEADBOARD.webp", "label": "主臥霧灰床頭板與床頭櫃", "camName": "52 | 主臥霧灰床頭板與床頭櫃  /  GREY HEADBOARD", "zone": "primary", "isHero": false, "isAerial": false, "u": 30.3, "v": 78.85, "angle": 3.2, "x": 1.15, "y": 2.35, "z": 1.02, "lens": 30.0, "design": "", "site": "", "neighbors": [51, 54, 61, 49]}, {"id": 53, "file": "053_PRIMARY_TO_WARD.webp", "label": "主臥窗邊回望衣櫃與梳妝台", "camName": "53 | 主臥窗邊回望衣櫃與梳妝台  /  PRIMARY WARDROBE", "zone": "primary", "isHero": false, "isAerial": false, "u": 37.12, "v": 100.67, "angle": -111.4, "x": 2.05, "y": 0.55, "z": 1.3, "lens": 17.5, "design": "", "site": "", "neighbors": [11, 55, 56, 62]}, {"id": 54, "file": "054_PRIMARY_DIAG_WIN.webp", "label": "主臥衣櫃側斜拍床鋪與窗簾", "camName": "54 | 主臥衣櫃側斜拍床鋪與窗簾  /  PRIMARY DIAGONAL", "zone": "primary", "isHero": false, "isAerial": false, "u": 31.37, "v": 76.01, "angle": 59.1, "x": 1.29, "y": 2.58, "z": 1.29, "lens": 17.0, "design": "", "site": "", "neighbors": [61, 49, 52, 10]}, {"id": 55, "file": "055_PRIMARY_VANITY.webp", "label": "主臥梳妝鏡台與照明特寫", "camName": "55 | 主臥梳妝鏡台與照明特寫  /  DRESSING VANITY", "zone": "primary", "isHero": false, "isAerial": false, "u": 31.06, "v": 89.76, "angle": -85.9, "x": 1.25, "y": 1.45, "z": 1.32, "lens": 28.0, "design": "", "site": "", "neighbors": [62, 51, 58, 52]}, {"id": 56, "file": "056_PRIMARY_CLOSET.webp", "label": "主臥霧灰衣櫃正面立面", "camName": "56 | 主臥霧灰衣櫃正面立面  /  GREY WARDROBE", "zone": "primary", "isHero": false, "isAerial": false, "u": 26.52, "v": 98.24, "angle": -90.0, "x": 0.65, "y": 0.75, "z": 1.32, "lens": 20.0, "design": "", "site": "", "neighbors": [50, 58, 11, 62]}, {"id": 57, "file": "057_PRIMARY_TV_SIDE.webp", "label": "主臥床尾壁掛電視與窗景", "camName": "57 | 主臥床尾壁掛電視與窗景  /  PRIMARY TV SIDE", "zone": "primary", "isHero": false, "isAerial": false, "u": 39.39, "v": 78.85, "angle": 150.3, "x": 2.35, "y": 2.35, "z": 1.25, "lens": 18.0, "design": "", "site": "", "neighbors": [60, 10, 49, 54]}, {"id": 58, "file": "058_PRIMARY_BED_LOW.webp", "label": "主臥低角織品床組層次", "camName": "58 | 主臥低角織品床組層次  /  BEDDING LOW", "zone": "primary", "isHero": false, "isAerial": false, "u": 25.38, "v": 91.58, "angle": -7.1, "x": 0.5, "y": 1.3, "z": 0.91, "lens": 24.0, "design": "", "site": "", "neighbors": [18, 62, 50, 56]}, {"id": 59, "file": "059_PRIMARY_FLOOR_SUN.webp", "label": "主臥漂白橡木地板與窗紗光影", "camName": "59 | 主臥漂白橡木地板與窗紗光影  /  OAK FLOOR & SHEER", "zone": "primary", "isHero": false, "isAerial": false, "u": 25.08, "v": 84.05, "angle": 50.6, "x": 0.46, "y": 1.92, "z": 1.05, "lens": 24.0, "design": "", "site": "", "neighbors": [18, 62, 58, 52]}, {"id": 60, "file": "060_PRIMARY_ENTRY.webp", "label": "主臥進門第一眼視角", "camName": "60 | 主臥進門第一眼視角  /  PRIMARY ENTRY", "zone": "primary", "isHero": false, "isAerial": false, "u": 34.85, "v": 74.61, "angle": 101.0, "x": 1.75, "y": 2.7, "z": 1.36, "lens": 16.0, "design": "", "site": "", "neighbors": [10, 49, 54, 61]}, {"id": 61, "file": "061_PRIMARY_HIGH.webp", "label": "主臥高角俯拍空間佈局", "camName": "61 | 主臥高角俯拍空間佈局  /  PRIMARY HIGH", "zone": "primary", "isHero": false, "isAerial": false, "u": 31.03, "v": 75.79, "angle": 59.8, "x": 1.25, "y": 2.6, "z": 1.58, "lens": 16.0, "design": "", "site": "", "neighbors": [54, 52, 49, 10]}, {"id": 62, "file": "062_PRIMARY_ARC_TOP.webp", "label": "主臥床頭圓弧間接光仰視", "camName": "62 | 主臥床頭圓弧間接光仰視  /  HEADBOARD ARC GLOW", "zone": "primary", "isHero": false, "isAerial": false, "u": 28.03, "v": 88.55, "angle": 9.5, "x": 0.85, "y": 1.55, "z": 1.05, "lens": 24.0, "design": "", "site": "", "neighbors": [55, 58, 59, 18]}, {"id": 63, "file": "063_GUEST_WIDE.webp", "label": "次臥進門全景廣角", "camName": "63 | 次臥進門全景廣角  /  GUEST WIDE", "zone": "guest", "isHero": false, "isAerial": false, "u": 43.18, "v": 45.52, "angle": -157.6, "x": 2.85, "y": 5.1, "z": 1.32, "lens": 15.5, "design": "", "site": "", "neighbors": [70, 69, 12, 67]}, {"id": 64, "file": "064_GUEST_SEATED.webp", "label": "次臥臥榻坐姿望向書桌", "camName": "64 | 次臥臥榻坐姿望向書桌  /  GUEST SEATED", "zone": "guest", "isHero": false, "isAerial": false, "u": 34.09, "v": 32.79, "angle": 122.5, "x": 1.65, "y": 6.15, "z": 1.02, "lens": 20.0, "design": "", "site": "", "neighbors": [66, 68, 67, 65]}, {"id": 65, "file": "065_GUEST_TO_CLOSET.webp", "label": "次臥窗邊回望衣櫃與門扇", "camName": "65 | 次臥窗邊回望衣櫃與門扇  /  GUEST TO CLOSET", "zone": "guest", "isHero": false, "isAerial": false, "u": 25.76, "v": 38.85, "angle": -9.1, "x": 0.55, "y": 5.65, "z": 1.28, "lens": 18.0, "design": "", "site": "", "neighbors": [64, 66, 68, 67]}, {"id": 66, "file": "066_GUEST_DESK_CU.webp", "label": "次臥胡桃木書桌與植栽特寫", "camName": "66 | 次臥胡桃木書桌與植栽特寫  /  GUEST DESK DETAIL", "zone": "guest", "isHero": false, "isAerial": false, "u": 35.61, "v": 40.06, "angle": 158.6, "x": 1.85, "y": 5.55, "z": 1.15, "lens": 28.0, "design": "", "site": "", "neighbors": [68, 64, 67, 69]}, {"id": 67, "file": "067_GUEST_DAYBED_CU.webp", "label": "次臥臥榻與暖灰抱枕特寫", "camName": "67 | 次臥臥榻與暖灰抱枕特寫  /  DAYBED DETAIL", "zone": "guest", "isHero": false, "isAerial": false, "u": 40.15, "v": 43.09, "angle": -139.2, "x": 2.45, "y": 5.3, "z": 1.05, "lens": 24.0, "design": "", "site": "", "neighbors": [69, 68, 70, 63]}, {"id": 68, "file": "068_GUEST_BLINDS.webp", "label": "次臥霧灰木百葉與轉角光", "camName": "68 | 次臥霧灰木百葉與轉角光  /  GUEST BLINDS", "zone": "guest", "isHero": false, "isAerial": false, "u": 38.64, "v": 40.06, "angle": -165.0, "x": 2.25, "y": 5.55, "z": 1.35, "lens": 24.0, "design": "", "site": "", "neighbors": [67, 66, 69, 70]}, {"id": 69, "file": "069_GUEST_LOW.webp", "label": "次臥低角橡木地板與臥榻", "camName": "69 | 次臥低角橡木地板與臥榻  /  GUEST LOW", "zone": "guest", "isHero": false, "isAerial": false, "u": 42.42, "v": 42.48, "angle": -162.5, "x": 2.75, "y": 5.35, "z": 0.78, "lens": 18.0, "design": "", "site": "", "neighbors": [70, 63, 67, 12]}, {"id": 70, "file": "070_GUEST_HIGH.webp", "label": "次臥高角俯拍配置", "camName": "70 | 次臥高角俯拍配置  /  GUEST HIGH", "zone": "guest", "isHero": false, "isAerial": false, "u": 43.18, "v": 44.91, "angle": -156.0, "x": 2.85, "y": 5.15, "z": 2.15, "lens": 16.0, "design": "", "site": "", "neighbors": [63, 69, 12, 67]}, {"id": 71, "file": "071_STUDIO_WIDE.webp", "label": "電競工作室門口全景", "camName": "71 | 電競工作室門口全景  /  STUDIO WIDE", "zone": "studio", "isHero": false, "isAerial": false, "u": 50.0, "v": 65.88, "angle": 70.6, "x": 3.75, "y": 3.42, "z": 1.32, "lens": 16.5, "design": "", "site": "", "neighbors": [77, 78, 13, 72]}, {"id": 72, "file": "072_STUDIO_DESK_CU.webp", "label": "電競升降桌主機與螢幕特寫", "camName": "72 | 電競升降桌主機與螢幕特寫  /  GAMING DESK DETAIL", "zone": "studio", "isHero": false, "isAerial": false, "u": 49.62, "v": 72.79, "angle": 50.2, "x": 3.7, "y": 2.85, "z": 1.18, "lens": 28.0, "design": "", "site": "", "neighbors": [75, 77, 78, 71]}, {"id": 73, "file": "073_STUDIO_CHAIR_POV.webp", "label": "電競椅入座第一人稱視角", "camName": "73 | 電競椅入座第一人稱視角  /  STUDIO POV", "zone": "studio", "isHero": false, "isAerial": false, "u": 51.52, "v": 82.48, "angle": 33.7, "x": 3.95, "y": 2.05, "z": 1.18, "lens": 22.0, "design": "", "site": "", "neighbors": [76, 75, 72, 74]}, {"id": 74, "file": "074_STUDIO_TO_SHELF.webp", "label": "書房窗邊回望展示吊櫃背板", "camName": "74 | 書房窗邊回望展示吊櫃背板  /  STUDIO SHELF VIEW", "zone": "studio", "isHero": false, "isAerial": false, "u": 53.03, "v": 95.82, "angle": -88.9, "x": 4.15, "y": 0.95, "z": 1.32, "lens": 18.0, "design": "", "site": "", "neighbors": [76, 73, 75, 72]}, {"id": 75, "file": "075_STUDIO_BLINDS.webp", "label": "書房木百葉與直向壁燈光影", "camName": "75 | 書房木百葉與直向壁燈光影  /  STUDIO BLINDS", "zone": "studio", "isHero": false, "isAerial": false, "u": 50.0, "v": 75.82, "angle": 73.7, "x": 3.75, "y": 2.6, "z": 1.38, "lens": 24.0, "design": "", "site": "", "neighbors": [72, 73, 77, 78]}, {"id": 76, "file": "076_STUDIO_CABINET.webp", "label": "書房石紋灰展示櫃與層板特寫", "camName": "76 | 書房石紋灰展示櫃與層板特寫  /  STUDIO CABINET", "zone": "studio", "isHero": false, "isAerial": false, "u": 51.36, "v": 85.88, "angle": -46.6, "x": 3.93, "y": 1.77, "z": 1.35, "lens": 26.0, "design": "", "site": "", "neighbors": [73, 74, 75, 72]}, {"id": 77, "file": "077_STUDIO_LOW.webp", "label": "書房低角電競椅與橡木地坪", "camName": "77 | 書房低角電競椅與橡木地坪  /  STUDIO LOW", "zone": "studio", "isHero": false, "isAerial": false, "u": 50.0, "v": 66.73, "angle": 67.2, "x": 3.75, "y": 3.35, "z": 0.78, "lens": 19.0, "design": "", "site": "", "neighbors": [78, 71, 13, 72]}, {"id": 78, "file": "078_STUDIO_HIGH.webp", "label": "書房高角俯拍工作區動線", "camName": "78 | 書房高角俯拍工作區動線  /  STUDIO HIGH", "zone": "studio", "isHero": false, "isAerial": false, "u": 49.62, "v": 66.48, "angle": 65.6, "x": 3.7, "y": 3.37, "z": 2.15, "lens": 16.5, "design": "", "site": "", "neighbors": [77, 71, 13, 72]}, {"id": 79, "file": "079_ENSUITE_VANITY.webp", "label": "主衛浴石紋灰浴櫃與面盆", "camName": "79 | 主衛浴石紋灰浴櫃與面盆  /  ENSUITE VANITY", "zone": "bath", "isHero": false, "isAerial": false, "u": 26.52, "v": 66.73, "angle": -171.3, "x": 0.65, "y": 3.35, "z": 1.25, "lens": 22.0, "design": "", "site": "", "neighbors": [81, 80, 14, 82]}, {"id": 80, "file": "080_ENSUITE_SHOWER.webp", "label": "主衛浴玻璃淋浴間與五金", "camName": "80 | 主衛浴玻璃淋浴間與五金  /  ENSUITE SHOWER", "zone": "bath", "isHero": false, "isAerial": false, "u": 28.03, "v": 67.94, "angle": -137.5, "x": 0.85, "y": 3.25, "z": 1.35, "lens": 18.0, "design": "", "site": "", "neighbors": [79, 14, 82, 81]}, {"id": 81, "file": "081_ENSUITE_MIRROR.webp", "label": "主衛浴鏡櫃洗牆暖光特寫", "camName": "81 | 主衛浴鏡櫃洗牆暖光特寫  /  ENSUITE MIRROR", "zone": "bath", "isHero": false, "isAerial": false, "u": 25.76, "v": 64.3, "angle": 175.6, "x": 0.55, "y": 3.55, "z": 1.45, "lens": 24.0, "design": "", "site": "", "neighbors": [79, 80, 82, 14]}, {"id": 82, "file": "082_ENSUITE_LOW.webp", "label": "主衛浴低角石磚與浴櫃全貌", "camName": "82 | 主衛浴低角石磚與浴櫃全貌  /  ENSUITE LOW", "zone": "bath", "isHero": false, "isAerial": false, "u": 30.15, "v": 66.61, "angle": -160.6, "x": 1.13, "y": 3.36, "z": 0.92, "lens": 16.0, "design": "", "site": "", "neighbors": [14, 80, 79, 81]}, {"id": 83, "file": "083_BATH_WIDE.webp", "label": "客衛浴進門廣角全覽", "camName": "83 | 客衛浴進門廣角全覽  /  GUEST BATH WIDE", "zone": "bath", "isHero": false, "isAerial": false, "u": 51.52, "v": 46.12, "angle": -70.6, "x": 3.95, "y": 5.05, "z": 1.35, "lens": 15.0, "design": "", "site": "", "neighbors": [15, 85, 84, 46]}, {"id": 84, "file": "084_BATH_VANITY.webp", "label": "客衛浴面盆與鏡櫃特寫", "camName": "84 | 客衛浴面盆與鏡櫃特寫  /  BATH VANITY", "zone": "bath", "isHero": false, "isAerial": false, "u": 51.52, "v": 36.42, "angle": 26.6, "x": 3.95, "y": 5.85, "z": 1.32, "lens": 22.0, "design": "", "site": "", "neighbors": [85, 83, 15, 12]}, {"id": 85, "file": "085_BATH_SHOWER.webp", "label": "客衛浴淋浴玻璃與灰石牆", "camName": "85 | 客衛浴淋浴玻璃與灰石牆  /  BATH SHOWER", "zone": "bath", "isHero": false, "isAerial": false, "u": 53.03, "v": 41.27, "angle": -78.7, "x": 4.15, "y": 5.45, "z": 1.35, "lens": 19.0, "design": "", "site": "", "neighbors": [84, 83, 15, 12]}, {"id": 86, "file": "086_TERRACE_SEAT.webp", "label": "前陽台休閒茶座特寫", "camName": "86 | 前陽台休閒茶座特寫  /  TERRACE SEAT", "zone": "balcony", "isHero": false, "isAerial": false, "u": 67.42, "v": 109.52, "angle": 18.7, "x": 6.05, "y": -0.18, "z": 1.08, "lens": 26.0, "design": "", "site": "", "neighbors": [88, 16, 87, 30]}, {"id": 87, "file": "087_TERRACE_TO_LIVING.webp", "label": "前陽台回望客廳落地窗", "camName": "87 | 前陽台回望客廳落地窗  /  TERRACE TO LIVING", "zone": "balcony", "isHero": false, "isAerial": false, "u": 74.47, "v": 112.36, "angle": -121.7, "x": 6.98, "y": -0.41, "z": 1.26, "lens": 18.0, "design": "", "site": "", "neighbors": [86, 88, 16, 40]}, {"id": 88, "file": "088_TERRACE_LOW.webp", "label": "前陽台低角欄杆與戶外景致", "camName": "88 | 前陽台低角欄杆與戶外景致  /  TERRACE LOW", "zone": "balcony", "isHero": false, "isAerial": false, "u": 65.15, "v": 109.15, "angle": 18.0, "x": 5.75, "y": -0.15, "z": 0.88, "lens": 18.0, "design": "", "site": "", "neighbors": [16, 86, 87, 30]}, {"id": 89, "file": "089_UTILITY_CLEAN.webp", "label": "工作陽台洗烘機完整視角", "camName": "89 | 工作陽台洗烘機完整視角  /  UTILITY CLEAN", "zone": "balcony", "isHero": false, "isAerial": false, "u": 41.67, "v": 14.97, "angle": 175.7, "x": 2.65, "y": 7.62, "z": 1.02, "lens": 18.0, "design": "", "site": "", "neighbors": [17, 90, 44, 64]}, {"id": 90, "file": "090_UTILITY_DETAIL.webp", "label": "工作陽台洗烘機與掛桿近景", "camName": "90 | 工作陽台洗烘機與掛桿近景  /  UTILITY DETAIL", "zone": "balcony", "isHero": false, "isAerial": false, "u": 38.79, "v": 15.82, "angle": -177.4, "x": 2.27, "y": 7.55, "z": 1.35, "lens": 24.0, "design": "", "site": "", "neighbors": [89, 17, 64, 44]}, {"id": 91, "file": "091_PLAN_ORTHO_TOP.webp", "label": "正投影全室彩色平面圖", "camName": "91 | 正投影全室彩色平面圖  /  ORTHO FLOOR PLAN", "zone": "aerial", "isHero": false, "isAerial": true, "u": 50.0, "v": 50.0, "angle": 0.0, "x": 3.75, "y": 4.73, "z": 18.0, "lens": 50.0, "design": "", "site": "", "neighbors": [1, 92, 93, 94]}, {"id": 92, "file": "092_AERIAL_SE.webp", "label": "剖牆鳥瞰・東南 45°", "camName": "92 | 剖牆鳥瞰・東南 45°  /  AERIAL SE", "zone": "aerial", "isHero": false, "isAerial": true, "u": 131.44, "v": 186.12, "angle": -133.9, "x": 14.5, "y": -6.5, "z": 15.0, "lens": 32.0, "design": "", "site": "", "neighbors": [1, 91, 93, 94]}, {"id": 93, "file": "093_AERIAL_SW.webp", "label": "剖牆鳥瞰・西南 45°", "camName": "93 | 剖牆鳥瞰・西南 45°  /  AERIAL SW", "zone": "aerial", "isHero": false, "isAerial": true, "u": -35.23, "v": 186.12, "angle": -44.5, "x": -7.5, "y": -6.5, "z": 15.0, "lens": 32.0, "design": "", "site": "", "neighbors": [1, 91, 92, 94]}, {"id": 94, "file": "094_AERIAL_NE.webp", "label": "剖牆鳥瞰・東北 45°", "camName": "94 | 剖牆鳥瞰・東北 45°  /  AERIAL NE", "zone": "aerial", "isHero": false, "isAerial": true, "u": 131.44, "v": -86.61, "angle": 133.2, "x": 14.5, "y": 16.0, "z": 15.0, "lens": 32.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}, {"id": 95, "file": "095_AERIAL_NW.webp", "label": "剖牆鳥瞰・西北 45°", "camName": "95 | 剖牆鳥瞰・西北 45°  /  AERIAL NW", "zone": "aerial", "isHero": false, "isAerial": true, "u": -35.23, "v": -86.61, "angle": 45.3, "x": -7.5, "y": 16.0, "z": 15.0, "lens": 32.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}, {"id": 96, "file": "096_AERIAL_PUBLIC.webp", "label": "剖牆局部・公區客餐廳玄關", "camName": "96 | 剖牆局部・公區客餐廳玄關  /  AERIAL PUBLIC ZONE", "zone": "aerial", "isHero": false, "isAerial": true, "u": 108.71, "v": 129.15, "angle": -126.3, "x": 11.5, "y": -1.8, "z": 9.5, "lens": 36.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}, {"id": 97, "file": "097_AERIAL_PRIMARY.webp", "label": "剖牆局部・主臥套房與主衛", "camName": "97 | 剖牆局部・主臥套房與主衛  /  AERIAL PRIMARY", "zone": "aerial", "isHero": false, "isAerial": true, "u": -2.65, "v": 143.7, "angle": -49.0, "x": -3.2, "y": -3.0, "z": 8.5, "lens": 36.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}, {"id": 98, "file": "098_AERIAL_STUDIO_GST.webp", "label": "剖牆局部・書房次臥與客衛", "camName": "98 | 剖牆局部・書房次臥與客衛  /  AERIAL STUDIO GUEST", "zone": "aerial", "isHero": false, "isAerial": true, "u": 40.53, "v": 137.64, "angle": -87.6, "x": 2.5, "y": -2.5, "z": 9.5, "lens": 34.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}, {"id": 99, "file": "099_AERIAL_KITCHEN.webp", "label": "剖牆局部・餐廚與工作陽台", "camName": "99 | 剖牆局部・餐廚與工作陽台  /  AERIAL KITCHEN", "zone": "aerial", "isHero": false, "isAerial": true, "u": 57.95, "v": -68.42, "angle": 93.3, "x": 4.8, "y": 14.5, "z": 9.5, "lens": 36.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}, {"id": 100, "file": "100_AERIAL_ISO_LOW.webp", "label": "剖牆低空大透視全景", "camName": "100 | 剖牆低空大透視全景  /  AERIAL LOW ISO", "zone": "aerial", "isHero": false, "isAerial": true, "u": 118.56, "v": 170.36, "angle": -132.6, "x": 12.8, "y": -5.2, "z": 9.8, "lens": 28.0, "design": "", "site": "", "neighbors": [1, 91, 92, 93]}],
+  },
+};
+
+let currentVariant = "3bed";
+const curDir = () => VARIANTS[currentVariant].dir;
+const curViews = () => VARIANTS[currentVariant].views;
+const byId = id => curViews().find(v => v.id === id) || curViews()[0];
+
+const ZONES_BASE = {
+  all:     { name: "全部空間", color: "#d98a4e" },
+  entry:   { name: "玄關鞋櫃", color: "#7cb3d8" },
+  lounge:  { name: "客廳電視牆", color: "#7cb3d8" },
+  dining:  { name: "餐廳＆電腦區", color: "#7cb3d8" },
+  kitchen: { name: "廚房家電", color: "#68c3c8" },
+  hall:    { name: "臥室走道", color: "#a8b4c4" },
+  primary: { name: "主臥套房", color: "#a3d9a5" },
+  guest:   { name: "次臥一", color: "#a3d9a5" },
+  studio:  { name: "次臥二 / 書房", color: "#a3d9a5" },
+  bath:    { name: "雙衛浴", color: "#c5a3e0" },
+  balcony: { name: "雙陽台", color: "#c5a3e0" },
+  aerial:  { name: "剖牆鳥瞰", color: "#e5a96b" },
+};
+function zoneName(k) {
+  if (k === "dining") return currentVariant === "3bed" ? "餐廳＆電腦區" : "餐廳咖啡吧";
+  if (k === "studio") return currentVariant === "3bed" ? "次臥二（臥室）" : "電競工作室";
+  return ZONES_BASE[k]?.name || k;
+}
+
+const COMPARE_IDS = [1, 91, 6, 13, 23, 24, 3, 71, 73, 76, 8, 9];
+const AERIAL_ORDER = [1, 91, 92, 93, 95, 94, 100, 96, 97, 98, 99];
+
+const REF_DOCS = [
+  { file: "refs/site_kitchen_photo.webp", title: "實景廚房照片（建商交屋現況）", desc: "白色雙層電器高櫃、斜背油煙機不鏽鋼煙罩與黑玻烘碗機參考" },
+  { file: "refs/site_kitchen_plan.webp", title: "平面圖紅藍圈標註（電器櫃＆冰箱）", desc: "紅圈＝雙層電器高櫃位；藍圈＝74cm 變頻多門冰箱位" },
+  { file: "refs/mep_wiring_plan.webp", title: "建商機電配線圖（D05F07）", desc: "全戶插座高度、給排水、冷氣排水與 9 道門片開啟弧線" },
+  { file: "refs/floor_plan_orig.webp", title: "遠雄山禾 D5 七樓原始平面圖", desc: "尺寸標註與全熱／淨流管路配置" },
+];
+
+const APPLIANCES = [
+  {
+    zone: "三房變體：次臥二 ＆ 餐廳雙區整合",
+    badge: "新版亮點",
+    items: [
+      "原電競房改回完整「次臥二」：3.5 尺單人加大抽屜床架、霧灰軟包床頭暖光、懸浮床頭櫃＋乳白球燈、頂天三門柔灰衣櫃",
+      "餐廳完整保留四人霧白石英石餐桌、四張跳色餐椅與薄盤吊燈（平順移至咖啡吧正前方）",
+      "餐廳北側西牆整合 158 cm 雙螢幕電競升降桌、主機、人體工學椅、深石紋灰背板與胡桃木暖光層板",
+    ],
+    views: [6, 13, 23, 73],
+  },
+  {
+    zone: "玄關 & 客廳",
+    badge: "5 項升級",
+    items: [
+      "開門正對面整面 219 cm 懸浮深石紋灰鞋櫃（35 cm 深度避讓大門，含中段暖光壁龕＆底部懸浮燈帶）",
+      "掃拖機器人含自動集塵基座（玄關電箱下方專屬留白位）",
+      "客廳落地 360° 空氣清淨機 ＋ 落地窗角除濕機 ＋ PS5 Slim ＆ Switch OLED 底座",
+    ],
+    views: [2, 4, 5, 24],
+  },
+  {
+    zone: "咖啡吧 & 廚房（紅藍圈實景還原）",
+    badge: "實景精準對位",
+    items: [
+      "咖啡吧：瞬熱淨飲機、義式磨豆機、溫控手沖壺、透光煙燻玻璃恆溫紅酒櫃",
+      "紅圈位：建商白色雙層電器高櫃（上格蒸氣烘烤微波爐；下格深灰擋條抽盤配 IH 電子鍋＆氣炸鍋）",
+      "藍圈位：74 cm 霧炭灰變頻多門冰箱 ＋ 上吊櫃；斜背油煙機不鏽鋼煙罩、落地黑玻烘碗機與 RO 淨水龍頭",
+    ],
+    views: [7, 8, 44, 99],
+  },
+  {
+    zone: "主臥、次臥一、雙衛浴 & 工作陽台",
+    badge: "全室家電",
+    items: [
+      "主臥：霧鏡智慧電子衣櫥（東北內凹位）、空氣清淨機、床頭智慧音箱＋磁吸無線充電座、梳妝台吹風機",
+      "次臥一：除濕清淨機（避讓房門 56 cm）＋ 桌面循環扇",
+      "雙衛浴：主客衛免治馬桶側控與壁掛遙控、電動牙刷充電座；工作陽台電動升降 LED 曬衣架",
+    ],
+    views: [11, 12, 14, 17],
+  },
+];
+
+let activeViewId = 6;
+let pinMode = "hero";
+let explorerZone = "all";
+let galleryZone = "all";
+let galleryQuery = "";
+let compareMode = "layout"; // 'layout' | 'style'
+let compareViewId = 6;
+let autoPlayTimer = null;
+let lightboxList = [];
+let lightboxIdx = 0;
+let lightboxCustom = null;
+
+function clamp(val, lo, hi) { return Math.max(lo, Math.min(hi, val)); }
+
+// Variant switch
+document.querySelectorAll("#variantSwitch button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentVariant = btn.dataset.variant;
+    document.querySelectorAll("#variantSwitch button").forEach(b => b.classList.toggle("active", b === btn));
+    document.getElementById("brandSub").textContent = VARIANTS[currentVariant].subtitle;
+    document.getElementById("planBgImg").src = `${curDir()}/091_PLAN_ORTHO_TOP.webp`;
+    renderExplorerZones();
+    selectView(activeViewId);
+    renderGalleryZones();
+    renderGallery();
+    setAerialIndex(Number(document.getElementById("aerialSlider").value));
+    renderSheets();
+  });
+});
+
+// Tabs
+document.querySelectorAll("#mainTabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll("#mainTabs button").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("section.panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tab}`));
+    if (tab === "compare") requestAnimationFrame(syncCompareImgWidth);
+    stopAutoPlay();
+  });
+});
+
+// TAB 1: EXPLORER
+function renderExplorerZones() {
+  const bar = document.getElementById("explorerZoneBar");
+  const keys = ["all", "entry", "lounge", "dining", "kitchen", "hall", "primary", "guest", "studio", "bath", "balcony"];
+  bar.innerHTML = keys.map(k => `<button class="chip ${explorerZone === k ? "active" : ""}" data-z="${k}">
+    ${k !== "all" ? `<span class="dot" style="background:${ZONES_BASE[k].color}"></span>` : ""}${zoneName(k)}
+  </button>`).join("");
+  bar.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      explorerZone = b.dataset.z;
+      renderExplorerZones();
+      renderPins();
+      if (explorerZone !== "all" && byId(activeViewId).zone !== explorerZone) {
+        const first = curViews().find(v => !v.isAerial && v.zone === explorerZone);
+        if (first) selectView(first.id);
+      }
+    });
+  });
+}
+
+function renderPins() {
+  const layer = document.getElementById("pinsLayer");
+  const tooltip = document.getElementById("pinTooltip");
+  const interior = curViews().filter(v => !v.isAerial);
+  const shown = interior.filter(v => {
+    if (explorerZone !== "all" && v.zone !== explorerZone) return false;
+    if (pinMode === "hero" && !v.isHero && v.id !== activeViewId) return false;
+    return true;
+  });
+  document.getElementById("pinCountBadge").textContent = `${shown.length} 個視角座標`;
+  layer.innerHTML = "";
+  shown.forEach(v => {
+    const u = clamp(v.u, 3, 97), vv = clamp(v.v, 3, 97);
+    const btn = document.createElement("button");
+    btn.className = `pin ${v.isHero ? "" : "minor"} ${v.id === activeViewId ? "active" : ""}`;
+    btn.style.left = `${u}%`; btn.style.top = `${vv}%`;
+    btn.style.borderColor = v.id === activeViewId ? "#fff" : (ZONES_BASE[v.zone]?.color || "#fff");
+    btn.textContent = v.id;
+    btn.addEventListener("click", () => selectView(v.id));
+    btn.addEventListener("mouseenter", () => {
+      tooltip.textContent = `#${String(v.id).padStart(3, "0")} ${v.label}`;
+      tooltip.style.left = `${u}%`; tooltip.style.top = `${vv}%`; tooltip.classList.add("show");
+    });
+    btn.addEventListener("mouseleave", () => tooltip.classList.remove("show"));
+    layer.appendChild(btn);
+  });
+  drawFovCone(byId(activeViewId));
+}
+
+function drawFovCone(v) {
+  const svg = document.getElementById("fovSvg");
+  if (!v || v.isAerial) { svg.innerHTML = ""; return; }
+  const cx = clamp(v.u, 3, 97) * 12, cy = clamp(v.v, 3, 97) * 7.5;
+  const rad = v.angle * Math.PI / 180, spread = 0.48, len = 145;
+  const x1 = cx + Math.cos(rad - spread) * len, y1 = cy + Math.sin(rad - spread) * len;
+  const x2 = cx + Math.cos(rad + spread) * len, y2 = cy + Math.sin(rad + spread) * len;
+  svg.innerHTML = `
+    <defs><radialGradient id="coneGrad" cx="${cx}" cy="${cy}" r="${len}" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d98a4e" stop-opacity="0.58"/><stop offset="100%" stop-color="#d98a4e" stop-opacity="0.02"/>
+    </radialGradient></defs>
+    <path d="M ${cx} ${cy} L ${x1} ${y1} A ${len} ${len} 0 0 1 ${x2} ${y2} Z" fill="url(#coneGrad)" />
+    <line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(rad) * (len * 0.72)}" y2="${cy + Math.sin(rad) * (len * 0.72)}" stroke="#d98a4e" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.85"/>`;
+}
+
+function selectView(id) {
+  const v = byId(id);
+  activeViewId = v.id;
+  const img = document.getElementById("stageImg");
+  img.style.opacity = "0.35";
+  img.onload = () => { img.style.opacity = "1"; };
+  img.src = `${curDir()}/${v.file}`;
+
+  const numStr = String(v.id).padStart(3, "0");
+  document.getElementById("stageBadge").textContent = `#${numStr} • ${v.label}`;
+  document.getElementById("stageZoneBadge").textContent = zoneName(v.zone);
+  document.getElementById("stageTitle").textContent = `#${numStr} ${v.label}`;
+  document.getElementById("stageCamRaw").textContent = v.camName;
+  document.getElementById("stageSpecs").innerHTML = `
+    <span class="spec-chip">焦距 ${v.lens} mm</span>
+    <span class="spec-chip">視點高 ${Math.round(v.z * 100)} cm</span>
+    <span class="spec-chip">座標 (${v.x}m, ${v.y}m)</span>`;
+
+  const defaultDesign = `屬於「${zoneName(v.zone)}」細部視角，延續 Slate Grey 質感層次灰與 3600K–4000K 柔和間接光。`;
+  const defaultSite = `此視角已依 DWG 1:1 格局、實景機電插座位置、門扇開啟弧線與家電尺寸同步校核。`;
+  document.getElementById("stageNotes").innerHTML = `
+    <div class="note-box"><div class="k">設計重點</div><div class="v">${v.design || defaultDesign}</div></div>
+    <div class="note-box"><div class="k">現場與尺寸核對</div><div class="v">${v.site || defaultSite}</div></div>`;
+
+  const walkRow = document.getElementById("walkRow");
+  walkRow.innerHTML = (v.neighbors || []).map(nid => {
+    const nv = byId(nid);
+    return `<button class="walk-btn" data-id="${nv.id}">
+      <img src="${curDir()}/${nv.file}" alt="${nv.label}" loading="lazy" />
+      <span>#${String(nv.id).padStart(3, "0")} ${nv.label}</span>
+    </button>`;
+  }).join("");
+  walkRow.querySelectorAll("button").forEach(b => b.addEventListener("click", () => selectView(Number(b.dataset.id))));
+  renderPins();
+}
+
+document.querySelectorAll("#pinDensityToggle button").forEach(b => {
+  b.addEventListener("click", () => {
+    pinMode = b.dataset.mode;
+    document.querySelectorAll("#pinDensityToggle button").forEach(x => x.classList.toggle("active", x === b));
+    renderPins();
+  });
+});
+function stepExplorer(delta) {
+  const pool = curViews().filter(v => !v.isAerial && (explorerZone === "all" || v.zone === explorerZone) && (pinMode === "all" || v.isHero));
+  const list = pool.length ? pool : curViews().filter(v => !v.isAerial);
+  let idx = list.findIndex(v => v.id === activeViewId);
+  selectView(list[(idx + delta + list.length) % list.length].id);
+}
+document.getElementById("btnPrev").addEventListener("click", () => stepExplorer(-1));
+document.getElementById("btnNext").addEventListener("click", () => stepExplorer(1));
+document.getElementById("stageImgWrap").addEventListener("click", e => { if (!e.target.closest("button")) openViewLightbox(activeViewId); });
+document.getElementById("btnFullscreen").addEventListener("click", () => openViewLightbox(activeViewId));
+function stopAutoPlay() {
+  if (autoPlayTimer) {
+    clearInterval(autoPlayTimer); autoPlayTimer = null;
+    const btn = document.getElementById("btnAutoPlay");
+    btn.classList.remove("active"); btn.textContent = "▶ 自動導覽";
+  }
+}
+document.getElementById("btnAutoPlay").addEventListener("click", () => {
+  if (autoPlayTimer) { stopAutoPlay(); return; }
+  const btn = document.getElementById("btnAutoPlay");
+  btn.classList.add("active"); btn.textContent = "⏸ 暫停導覽";
+  autoPlayTimer = setInterval(() => stepExplorer(1), 3200);
+});
+
+// TAB 2: GALLERY
+function renderGalleryZones() {
+  const bar = document.getElementById("galleryZoneBar");
+  const keys = ["all", "hero", "entry", "lounge", "dining", "kitchen", "hall", "primary", "guest", "studio", "bath", "balcony", "aerial"];
+  bar.innerHTML = keys.map(k => {
+    const label = k === "hero" ? "經典 18 鏡" : zoneName(k);
+    const color = k === "hero" ? "#d98a4e" : ZONES_BASE[k].color;
+    return `<button class="chip ${galleryZone === k ? "active" : ""}" data-z="${k}">
+      ${k !== "all" ? `<span class="dot" style="background:${color}"></span>` : ""}${label}
+    </button>`;
+  }).join("");
+  bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { galleryZone = b.dataset.z; renderGalleryZones(); renderGallery(); }));
+}
+function renderGallery() {
+  const q = galleryQuery.trim().toLowerCase();
+  const list = curViews().filter(v => {
+    if (galleryZone === "hero" && !v.isHero) return false;
+    if (galleryZone !== "all" && galleryZone !== "hero" && v.zone !== galleryZone) return false;
+    if (q) return `${String(v.id).padStart(3, "0")} ${v.label} ${v.camName} ${v.design} ${v.site} ${zoneName(v.zone)}`.toLowerCase().includes(q);
+    return true;
+  });
+  document.getElementById("galleryCount").textContent = `顯示 ${list.length} / ${curViews().length} 個視角`;
+  const grid = document.getElementById("galleryGrid");
+  grid.innerHTML = list.map(v => `
+    <div class="g-card" data-id="${v.id}">
+      <div class="g-thumb"><img src="${curDir()}/${v.file}" alt="${v.label}" loading="lazy" /><span class="g-num">#${String(v.id).padStart(3, "0")}</span></div>
+      <div class="g-meta"><span class="g-title">${v.label}</span><span class="g-zone">${zoneName(v.zone)}</span></div>
+    </div>`).join("");
+  grid.querySelectorAll(".g-card").forEach(c => c.addEventListener("click", () => openViewLightbox(Number(c.dataset.id), list)));
+}
+document.getElementById("gallerySearch").addEventListener("input", e => { galleryQuery = e.target.value; renderGallery(); });
+
+// TAB 3: COMPARE SLIDER
+function setCompareView(id) {
+  compareViewId = id;
+  const v = VARIANTS["3bed"].views.find(x => x.id === id) || curViews()[0];
+  if (compareMode === "layout") {
+    document.getElementById("cmpBefore").src = `renders_slategrey/${v.file}`;
+    document.getElementById("cmpAfter").src = `renders_slategrey_3bed/${v.file}`;
+    document.getElementById("cmpLabelLeft").textContent = "二房＋電競書房版";
+    document.getElementById("cmpLabelRight").textContent = "三房＋餐廳餐桌＆電腦區版";
+  } else {
+    document.getElementById("cmpBefore").src = `renders_100/${v.file}`;
+    document.getElementById("cmpAfter").src = `${curDir()}/${v.file}`;
+    document.getElementById("cmpLabelLeft").textContent = "Fusion 暖木融合（原版）";
+    document.getElementById("cmpLabelRight").textContent = currentVariant === "3bed" ? "Slate Grey 三房餐桌電腦版" : "Slate Grey 電競書房版";
+  }
+  document.querySelectorAll("#compareRoomBar button").forEach(b => b.classList.toggle("active", Number(b.dataset.id) === id));
+}
+function updateCompareSplit(pct) {
+  const p = clamp(pct, 2, 98);
+  document.getElementById("cmpClip").style.width = `${p}%`;
+  document.getElementById("cmpHandle").style.left = `${p}%`;
+}
+function syncCompareImgWidth() {
+  const wrap = document.getElementById("compareWrap");
+  if (wrap && wrap.clientWidth > 0) document.getElementById("cmpBefore").style.width = `${wrap.clientWidth}px`;
+}
+function initCompare() {
+  const bar = document.getElementById("compareRoomBar");
+  bar.innerHTML = COMPARE_IDS.map(id => {
+    const v = VARIANTS["3bed"].views.find(x => x.id === id);
+    return `<button class="chip ${id === compareViewId ? "active" : ""}" data-id="${id}">#${String(id).padStart(2, "0")} ${v.label}</button>`;
+  }).join("");
+  bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setCompareView(Number(b.dataset.id))));
+  document.querySelectorAll("#compareModeToggle button").forEach(b => {
+    b.addEventListener("click", () => {
+      compareMode = b.dataset.cmode;
+      document.querySelectorAll("#compareModeToggle button").forEach(x => x.classList.toggle("active", x === b));
+      setCompareView(compareViewId);
+    });
+  });
+  setCompareView(compareViewId);
+
+  const wrap = document.getElementById("compareWrap");
+  let dragging = false;
+  const move = clientX => { const r = wrap.getBoundingClientRect(); updateCompareSplit(((clientX - r.left) / r.width) * 100); };
+  wrap.addEventListener("pointerdown", e => { dragging = true; wrap.setPointerCapture(e.pointerId); move(e.clientX); });
+  wrap.addEventListener("pointermove", e => { if (dragging) move(e.clientX); });
+  wrap.addEventListener("pointerup", () => { dragging = false; });
+  window.addEventListener("resize", syncCompareImgWidth);
+  document.getElementById("btnOpen3Styles").addEventListener("click", () => {
+    openCustomLightbox("renders_slategrey/00_COMPARE_3STYLES.webp", "三風格配色對照表", "Mono / Taupe / Fusion / Slate Grey 質感比較");
+  });
+}
+
+// TAB 4: AERIAL & SHEETS
+function setAerialIndex(idx) {
+  const v = byId(AERIAL_ORDER[idx]);
+  document.getElementById("aerialImg").src = `${curDir()}/${v.file}`;
+  document.getElementById("aerialTitle").textContent = `#${String(v.id).padStart(3, "0")} ${v.label}`;
+  document.getElementById("aerialSlider").value = idx;
+  document.querySelectorAll("#aerialPills button").forEach((b, i) => b.classList.toggle("active", i === idx));
+}
+function renderSheets() {
+  const d = curDir();
+  const tag = currentVariant === "3bed" ? "三房餐桌電腦版" : "電競書房版";
+  const sheets = [
+    { file: `${d}/00_ALL_100_POSTER.webp`, title: `全 100 視角大總覽（${tag}）`, desc: "10×10 高解析總覽（#001–#100）" },
+    { file: `${d}/00_SHEET_1_001-025.webp`, title: "視角圖冊 1/4（#001–#025）", desc: "標準 18 鏡 + 玄關餐廚漫遊" },
+    { file: `${d}/00_SHEET_2_026-050.webp`, title: "視角圖冊 2/4（#026–#050）", desc: "客廳／電視牆／廚房／走道／主臥" },
+    { file: `${d}/00_SHEET_3_051-075.webp`, title: "視角圖冊 3/4（#051–#075）", desc: "主臥細節／次臥一／次臥二或書房" },
+    { file: `${d}/00_SHEET_4_076-100.webp`, title: "視角圖冊 4/4（#076–#100）", desc: "雙衛浴／雙陽台／10 鏡剖牆鳥瞰與彩平圖" },
+    { file: "renders_slategrey/00_COMPARE_3STYLES.webp", title: "三風格配色對照表", desc: "Mono / Taupe / Fusion / Slate Grey 質感比較" },
+  ];
+  const grid = document.getElementById("sheetsGrid");
+  grid.innerHTML = sheets.map((s, idx) => `
+    <div class="sheet-card" data-idx="${idx}"><img src="${s.file}" alt="${s.title}" loading="lazy" /><div class="info"><h4>${s.title}</h4><p>${s.desc}</p></div></div>`).join("");
+  grid.querySelectorAll(".sheet-card").forEach(c => c.addEventListener("click", () => {
+    const s = sheets[Number(c.dataset.idx)];
+    openCustomLightbox(s.file, s.title, s.desc);
+  }));
+}
+function initAerialAndSheets() {
+  const pills = document.getElementById("aerialPills");
+  pills.innerHTML = AERIAL_ORDER.map((id, idx) => {
+    const v = byId(id);
+    return `<button class="chip ${idx === 0 ? "active" : ""}" data-idx="${idx}">${v.label.replace("剖牆鳥瞰・", "").replace("剖牆局部・", "")}</button>`;
+  }).join("");
+  pills.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setAerialIndex(Number(b.dataset.idx))));
+  document.getElementById("aerialSlider").addEventListener("input", e => setAerialIndex(Number(e.target.value)));
+  document.getElementById("aerialViewWrap").addEventListener("click", () => {
+    openViewLightbox(AERIAL_ORDER[Number(document.getElementById("aerialSlider").value)], AERIAL_ORDER.map(byId));
+  });
+  setAerialIndex(0);
+  renderSheets();
+}
+
+// TAB 5: SPECS
+function initSpecs() {
+  const appGrid = document.getElementById("appliancesGrid");
+  appGrid.innerHTML = APPLIANCES.map(g => `
+    <div class="app-card">
+      <div><h4>${g.zone}<span class="badge">${g.badge}</span></h4><ul class="app-list" style="margin-top:10px;">${g.items.map(t => `<li>${t}</li>`).join("")}</ul></div>
+      <div class="app-actions">${g.views.map(vid => `<button class="btn-jump" data-vid="${vid}">查看 #${String(vid).padStart(3, "0")} →</button>`).join("")}</div>
+    </div>`).join("");
+  appGrid.querySelectorAll(".btn-jump").forEach(b => b.addEventListener("click", () => openViewLightbox(Number(b.dataset.vid), curViews())));
+
+  const refGrid = document.getElementById("refDocsGrid");
+  refGrid.innerHTML = REF_DOCS.map((r, i) => `
+    <div class="sheet-card" data-idx="${i}"><img src="${r.file}" alt="${r.title}" loading="lazy" /><div class="info"><h4>${r.title}</h4><p>${r.desc}</p></div></div>`).join("");
+  refGrid.querySelectorAll(".sheet-card").forEach(c => c.addEventListener("click", () => {
+    const r = REF_DOCS[Number(c.dataset.idx)];
+    openCustomLightbox(r.file, r.title, r.desc);
+  }));
+}
+
+// LIGHTBOX
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+function openViewLightbox(viewId, list = curViews()) {
+  lightboxCustom = null; lightboxList = list;
+  lightboxIdx = Math.max(0, list.findIndex(v => v.id === viewId));
+  renderLightbox(); lb.classList.add("open");
+}
+function openCustomLightbox(src, title, desc) {
+  lightboxCustom = { src, title, desc };
+  lbImg.classList.remove("zoomed"); lbImg.src = src;
+  document.getElementById("lbTitle").textContent = title;
+  document.getElementById("lbSub").textContent = "";
+  document.getElementById("lbDesc").textContent = desc;
+  document.getElementById("lbPrev").style.display = "none";
+  document.getElementById("lbNext").style.display = "none";
+  document.getElementById("lbLocateBtn").style.display = "none";
+  lb.classList.add("open");
+}
+function renderLightbox() {
+  const v = lightboxList[lightboxIdx]; if (!v) return;
+  lbImg.classList.remove("zoomed"); lbImg.src = `${curDir()}/${v.file}`;
+  document.getElementById("lbTitle").textContent = `#${String(v.id).padStart(3, "0")} ${v.label}`;
+  document.getElementById("lbSub").textContent = `${zoneName(v.zone)} • ${v.lens}mm • 視點高 ${Math.round(v.z * 100)}cm`;
+  document.getElementById("lbDesc").textContent = v.design || v.camName;
+  document.getElementById("lbPrev").style.display = "grid";
+  document.getElementById("lbNext").style.display = "grid";
+  document.getElementById("lbLocateBtn").style.display = v.isAerial ? "none" : "inline-flex";
+}
+function closeLightbox() { lb.classList.remove("open"); lbImg.classList.remove("zoomed"); }
+document.getElementById("lbCloseBtn").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", () => { if (!lightboxCustom) { lightboxIdx = (lightboxIdx - 1 + lightboxList.length) % lightboxList.length; renderLightbox(); } });
+document.getElementById("lbNext").addEventListener("click", () => { if (!lightboxCustom) { lightboxIdx = (lightboxIdx + 1) % lightboxList.length; renderLightbox(); } });
+document.getElementById("lbZoomBtn").addEventListener("click", () => lbImg.classList.toggle("zoomed"));
+lbImg.addEventListener("click", () => lbImg.classList.toggle("zoomed"));
+document.getElementById("lbLocateBtn").addEventListener("click", () => {
+  const v = lightboxList[lightboxIdx]; if (!v || v.isAerial) return;
+  closeLightbox();
+  document.querySelector('#mainTabs button[data-tab="explorer"]').click();
+  if (!v.isHero) {
+    pinMode = "all";
+    document.querySelectorAll("#pinDensityToggle button").forEach(x => x.classList.toggle("active", x.dataset.mode === "all"));
+  }
+  explorerZone = "all"; renderExplorerZones(); selectView(v.id);
+});
+window.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (lb.classList.contains("open")) {
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
+    if (e.key === "ArrowRight") document.getElementById("lbNext").click();
+    return;
+  }
+  if (document.querySelector("#mainTabs button.active")?.dataset.tab === "explorer") {
+    if (e.key === "ArrowLeft") stepExplorer(-1);
+    if (e.key === "ArrowRight") stepExplorer(1);
+    if (e.key === " ") { e.preventDefault(); document.getElementById("btnAutoPlay").click(); }
+    if (e.key === "f" || e.key === "F") openViewLightbox(activeViewId);
+  }
+});
+
+renderExplorerZones();
+selectView(6);
+renderGalleryZones();
+renderGallery();
+initCompare();
+initAerialAndSheets();
+initSpecs();
+</script>
+</body>
+</html>
