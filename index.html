@@ -322,6 +322,7 @@
 
     <nav class="tabs" id="mainTabs">
       <button class="active" data-tab="explorer">互動平面導覽</button>
+      <button data-tab="video">🎬 一鏡到底影片</button>
       <button data-tab="gallery">100 視角圖庫</button>
       <button data-tab="compare">格局＆風格對比</button>
       <button data-tab="aerial">剖牆鳥瞰 & 圖冊</button>
@@ -394,6 +395,46 @@
           <div class="notes-grid" id="stageNotes"></div>
           <div class="walk-label">前往相鄰空間視角</div>
           <div class="walk-row" id="walkRow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1B: ONE-TAKE 3D WALKTHROUGH VIDEO -->
+  <section id="tab-video" class="panel">
+    <div class="sec-head">
+      <div>
+        <h2>🎬 3D 一鏡到底全室寫實漫遊（36 秒 • 24fps HD）</h2>
+        <p>Cycles 寫實光影真實 3D 運鏡，室內門扇全依 DWG 真實鉸鏈開啟，無剪接流暢走遍玄關、餐廳餐桌＆電腦區、客廳、廚房與三間臥室。</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <div class="toggle-group" id="vidSpeedToggle">
+          <button data-rate="0.75">0.75×</button>
+          <button class="active" data-rate="1">1.0× 原速</button>
+          <button data-rate="1.25">1.25×</button>
+        </div>
+        <a href="D5-7F-SlateGrey-3Bed-OneTake.mp4" download style="padding:7px 14px; border-radius:999px; font-size:12.5px; font-weight:700; background:var(--accent); color:#111; text-decoration:none;">⬇ 下載 MP4（11.6 MB）</a>
+      </div>
+    </div>
+
+    <div class="card" style="overflow:hidden; max-width:1180px; margin:0 auto;">
+      <div style="position:relative; background:#000; aspect-ratio:16/9;">
+        <video id="oneTakeVideo" controls playsinline preload="metadata" poster="renders_slategrey_3bed/006_DINING.webp" style="width:100%; height:100%; display:block; object-fit:contain;">
+          <source src="D5-7F-SlateGrey-3Bed-OneTake.mp4" type="video/mp4" />
+          您的瀏覽器不支援 HTML5 影片播放。
+        </video>
+      </div>
+      <div style="padding:16px 20px; border-top:1px solid var(--border);">
+        <div style="font-size:12px; color:var(--text-dim); margin-bottom:10px; font-weight:600; letter-spacing:0.04em;">點擊下方空間章節快速跳轉：</div>
+        <div class="zone-bar" id="vidChapterBar" style="margin-bottom:0;">
+          <button class="chip active" data-t="0">00:00 玄關＆整面鞋櫃</button>
+          <button class="chip" data-t="4.5">00:04 餐廳餐桌＆電腦區</button>
+          <button class="chip" data-t="9.5">00:09 客廳落地窗陽光</button>
+          <button class="chip" data-t="16.0">00:16 廚房紅藍圈家電</button>
+          <button class="chip" data-t="24.5">00:24 臥室走道</button>
+          <button class="chip" data-t="27.2">00:27 次臥二百葉光影</button>
+          <button class="chip" data-t="30.5">00:30 次臥一弧形床頭</button>
+          <button class="chip" data-t="33.2">00:33 主臥套房終章</button>
         </div>
       </div>
     </div>
@@ -1001,6 +1042,31 @@ renderGallery();
 initCompare();
 initAerialAndSheets();
 initSpecs();
+
+// ONE-TAKE VIDEO CONTROLS
+const otVid = document.getElementById("oneTakeVideo");
+if (otVid) {
+  document.querySelectorAll("#vidChapterBar button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      otVid.currentTime = Number(btn.dataset.t);
+      otVid.play().catch(() => {});
+      document.querySelectorAll("#vidChapterBar button").forEach(b => b.classList.toggle("active", b === btn));
+    });
+  });
+  document.querySelectorAll("#vidSpeedToggle button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      otVid.playbackRate = Number(btn.dataset.rate);
+      document.querySelectorAll("#vidSpeedToggle button").forEach(b => b.classList.toggle("active", b === btn));
+    });
+  });
+  otVid.addEventListener("timeupdate", () => {
+    const t = otVid.currentTime;
+    const btns = Array.from(document.querySelectorAll("#vidChapterBar button"));
+    let activeIdx = 0;
+    btns.forEach((b, i) => { if (t >= Number(b.dataset.t) - 0.1) activeIdx = i; });
+    btns.forEach((b, i) => b.classList.toggle("active", i === activeIdx));
+  });
+}
 </script>
 </body>
 </html>
