@@ -239,12 +239,12 @@
     position: relative; width: 100%; max-width: 1140px; margin: 0 auto;
     aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden;
     border: 1px solid var(--border-strong); box-shadow: var(--shadow);
-    user-select: none; touch-action: none; background: #0d0f12;
+    user-select: none; touch-action: none; background: #0d0f12; cursor: ew-resize;
   }
-  .compare-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-  .compare-before-clip { position: absolute; inset: 0; width: 50%; overflow: hidden; }
-  .compare-before-clip img { width: 100%; height: 100%; max-width: none; }
-  .compare-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; cursor: ew-resize; box-shadow: 0 0 14px rgba(0, 0, 0, 0.8); }
+  .compare-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
+  #cmpBefore { clip-path: inset(0 50% 0 0); -webkit-clip-path: inset(0 50% 0 0); z-index: 2; }
+  #cmpAfter { z-index: 1; }
+  .compare-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; cursor: ew-resize; box-shadow: 0 0 14px rgba(0, 0, 0, 0.8); z-index: 4; pointer-events: none; }
   .compare-knob {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
     width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #111; font-weight: 900; font-size: 14px;
@@ -253,7 +253,7 @@
   .compare-label {
     position: absolute; top: 16px; padding: 6px 14px; border-radius: 999px;
     font-size: 12.5px; font-weight: 700; background: rgba(15, 17, 21, 0.82); backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.16); pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.16); pointer-events: none; z-index: 5;
   }
   .compare-label.left { left: 16px; color: #e2c19c; }
   .compare-label.right { right: 16px; color: #d2e4f0; }
@@ -310,14 +310,15 @@
     <div class="brand">
       <div class="brand-mark">D5</div>
       <div>
-        <div class="brand-title">遠雄山禾 D5-7F • Slate Grey 質感層次灰</div>
-        <div class="brand-sub" id="brandSub">目前檢視：三房＋餐廳餐桌＆電腦區版（共 100 視角）</div>
+        <div class="brand-title">遠雄山禾 D5-7F • 晴逸暖灰人字拼 & 質感層次灰</div>
+        <div class="brand-sub" id="brandSub">目前檢視：晴逸暖灰人字拼・三房餐桌＆電腦區版（共 100 視角）</div>
       </div>
     </div>
 
-    <div class="variant-switch" id="variantSwitch" title="一鍵切換兩種空間格局">
-      <button data-variant="3bed" class="active">三房＋餐廳電腦桌版</button>
-      <button data-variant="std">二房＋電競書房版</button>
+    <div class="variant-switch" id="variantSwitch" title="一鍵切換三種風格與格局版本">
+      <button data-variant="warm3bed" class="active">晴逸暖灰人字拼・三房版</button>
+      <button data-variant="3bed">質感層次灰・三房版</button>
+      <button data-variant="std">質感層次灰・電競書房版</button>
     </div>
 
     <nav class="tabs" id="mainTabs">
@@ -337,7 +338,7 @@
     <div class="sec-head">
       <div>
         <h1>互動平面導覽</h1>
-        <p>可由上方橘色開關一鍵切換「三房＋餐廳電腦桌版」與「二房＋電競書房版」，點擊平面圖相機點即時漫遊。</p>
+        <p>可由上方橘色開關一鍵切換「晴逸暖灰人字拼・三房版」、「質感層次灰・三房版」與「質感層次灰・電競書房版」，點擊平面圖相機點即時漫遊。</p>
       </div>
       <div class="zone-bar" id="explorerZoneBar" style="margin-bottom:0;"></div>
     </div>
@@ -352,7 +353,7 @@
           </div>
         </div>
         <div class="plan-wrap" id="planWrap">
-          <img class="plan-bg" id="planBgImg" src="renders_slategrey_3bed/091_PLAN_ORTHO_TOP.webp" alt="正投影彩色平面圖" />
+          <img class="plan-bg" id="planBgImg" src="renders_warmgreige_3bed/091_PLAN_ORTHO_TOP.webp" alt="正投影彩色平面圖" />
           <svg class="plan-svg" viewBox="0 0 1200 750" id="fovSvg"></svg>
           <div id="pinsLayer"></div>
           <div class="pin-tooltip" id="pinTooltip"></div>
@@ -370,7 +371,7 @@
 
       <div class="card">
         <div class="stage-img-wrap" id="stageImgWrap" title="點擊放大檢視">
-          <img id="stageImg" src="renders_slategrey_3bed/006_DINING.webp" alt="視角預覽" />
+          <img id="stageImg" src="renders_warmgreige_3bed/005_MEDIA.webp" alt="視角預覽" />
           <div class="stage-overlay-top">
             <span class="stage-tag" id="stageBadge">#006</span>
             <span class="stage-tag" id="stageZoneBadge">餐廳</span>
@@ -408,19 +409,23 @@
         <p>Cycles 寫實光影真實 3D 運鏡，全室 8 扇門片與陽台拉門依 DWG 真實鉸鏈／軌道開啟，無剪接走遍玄關、餐廳餐桌＆電腦區、客廳、前陽台、廚房、工作陽台、雙衛浴、雙次臥與主臥全視角環景。</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <div class="toggle-group" id="vidStyleToggle">
+          <button class="active" data-vstyle="warm3bed">晴逸暖灰人字拼版</button>
+          <button data-vstyle="3bed">質感層次灰版</button>
+        </div>
         <div class="toggle-group" id="vidSpeedToggle">
           <button data-rate="0.75">0.75×</button>
           <button class="active" data-rate="1">1.0× 原速</button>
           <button data-rate="1.25">1.25×</button>
         </div>
-        <a href="D5-7F-SlateGrey-3Bed-OneTake.mp4" download style="padding:7px 14px; border-radius:999px; font-size:12.5px; font-weight:700; background:var(--accent); color:#111; text-decoration:none;">⬇ 下載 MP4（18.6 MB）</a>
+        <a id="vidDownloadBtn" href="D5-7F-WarmGreige-3Bed-OneTake.mp4" download style="padding:7px 14px; border-radius:999px; font-size:12.5px; font-weight:700; background:var(--accent); color:#111; text-decoration:none;">⬇ 下載 MP4</a>
       </div>
     </div>
 
     <div class="card" style="overflow:hidden; max-width:1180px; margin:0 auto;">
       <div style="position:relative; background:#000; aspect-ratio:16/9;">
-        <video id="oneTakeVideo" controls playsinline preload="metadata" poster="renders_slategrey_3bed/006_DINING.webp" style="width:100%; height:100%; display:block; object-fit:contain;">
-          <source src="D5-7F-SlateGrey-3Bed-OneTake.mp4" type="video/mp4" />
+        <video id="oneTakeVideo" controls playsinline preload="metadata" poster="renders_warmgreige_3bed/005_MEDIA.webp" style="width:100%; height:100%; display:block; object-fit:contain;">
+          <source id="oneTakeSource" src="D5-7F-WarmGreige-3Bed-OneTake.mp4" type="video/mp4" />
           您的瀏覽器不支援 HTML5 影片播放。
         </video>
       </div>
@@ -463,12 +468,13 @@
     <div class="sec-head">
       <div>
         <h2>即時拖曳對比：格局切換 & 風格比較</h2>
-        <p>自由切換比對模式——可對比「電競書房版 vs 三房餐桌電腦區版」，也可對比「Fusion 暖木融合 vs Slate Grey 質感灰」。</p>
+        <p>自由切換比對模式——可即時拖曳比較「質感層次灰 ↔ 晴逸暖灰人字拼」、「電競書房版 ↔ 三房餐桌電腦版」或「Fusion 原版 ↔ 目前風格」。</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <div class="toggle-group" id="compareModeToggle">
-          <button class="active" data-cmode="layout">格局對比（書房版 ↔ 三房版）</button>
-          <button data-cmode="style">風格對比（Fusion ↔ 質感灰）</button>
+          <button class="active" data-cmode="warmstyle">風格對比（質感灰 ↔ 晴逸暖灰）</button>
+          <button data-cmode="layout">格局對比（書房版 ↔ 三房版）</button>
+          <button data-cmode="style">原版對比（Fusion ↔ 目前風格）</button>
         </div>
         <button class="btn-glass" id="btnOpen3Styles">三風格總覽</button>
       </div>
@@ -477,13 +483,11 @@
     <div class="zone-bar" id="compareRoomBar" style="justify-content:center;"></div>
 
     <div class="compare-wrap" id="compareWrap">
-      <img id="cmpAfter" src="renders_slategrey_3bed/006_DINING.webp" alt="After" />
-      <div class="compare-before-clip" id="cmpClip">
-        <img id="cmpBefore" src="renders_slategrey/006_DINING.webp" alt="Before" />
-      </div>
+      <img id="cmpAfter" src="renders_warmgreige_3bed/005_MEDIA.webp" alt="After" />
+      <img id="cmpBefore" src="renders_slategrey_3bed/005_MEDIA.webp" alt="Before" />
       <div class="compare-handle" id="cmpHandle"><div class="compare-knob">↔</div></div>
-      <div class="compare-label left" id="cmpLabelLeft">二房＋電競書房版</div>
-      <div class="compare-label right" id="cmpLabelRight">三房＋餐廳餐桌＆電腦區版</div>
+      <div class="compare-label left" id="cmpLabelLeft">質感層次灰・三房版</div>
+      <div class="compare-label right" id="cmpLabelRight">晴逸暖灰人字拼・三房版</div>
     </div>
   </section>
 
@@ -581,7 +585,13 @@ const VARIANTS = {
   },
 };
 
-let currentVariant = "3bed";
+VARIANTS["warm3bed"] = {
+  dir: "renders_warmgreige_3bed",
+  subtitle: "目前檢視：晴逸暖灰人字拼・三房餐桌＆電腦區版（D5-7F-WarmGreige-3Bed.blend）",
+  views: VARIANTS["3bed"].views,
+};
+
+let currentVariant = "warm3bed";
 const curDir = () => VARIANTS[currentVariant].dir;
 const curViews = () => VARIANTS[currentVariant].views;
 const byId = id => curViews().find(v => v.id === id) || curViews()[0];
@@ -601,12 +611,19 @@ const ZONES_BASE = {
   aerial:  { name: "剖牆鳥瞰", color: "#e5a96b" },
 };
 function zoneName(k) {
-  if (k === "dining") return currentVariant === "3bed" ? "餐廳＆電腦區" : "餐廳咖啡吧";
-  if (k === "studio") return currentVariant === "3bed" ? "次臥二（臥室）" : "電競工作室";
+  const is3b = currentVariant !== "std";
+  if (k === "dining") return is3b ? "餐廳＆電腦區" : "餐廳咖啡吧";
+  if (k === "studio") return is3b ? "次臥二（臥室）" : "電競工作室";
   return ZONES_BASE[k]?.name || k;
 }
 
-const COMPARE_IDS = [1, 91, 6, 13, 23, 24, 3, 71, 73, 76, 8, 9];
+// Pixel-identical camera sets per comparison mode (prevents mismatched camera angles when sliding!)
+const COMPARE_IDS_BY_MODE = {
+  warmstyle: [5, 4, 6, 2, 10, 11, 13, 1, 91, 7, 8, 9],
+  layout:    [1, 91, 3, 21, 22, 29, 48, 71, 96, 98, 99, 100],
+  style:     [5, 4, 3, 1, 91, 7, 8, 9, 10, 11, 12, 14],
+};
+const COMPARE_IDS = COMPARE_IDS_BY_MODE.warmstyle;
 const AERIAL_ORDER = [1, 91, 92, 93, 95, 94, 100, 96, 97, 98, 99];
 
 const REF_DOCS = [
@@ -659,13 +676,13 @@ const APPLIANCES = [
   },
 ];
 
-let activeViewId = 6;
+let activeViewId = 5;
 let pinMode = "hero";
 let explorerZone = "all";
 let galleryZone = "all";
 let galleryQuery = "";
-let compareMode = "layout"; // 'layout' | 'style'
-let compareViewId = 6;
+let compareMode = "warmstyle"; // 'warmstyle' | 'layout' | 'style'
+let compareViewId = 5;
 let autoPlayTimer = null;
 let lightboxList = [];
 let lightboxIdx = 0;
@@ -686,6 +703,7 @@ document.querySelectorAll("#variantSwitch button").forEach(btn => {
     renderGallery();
     setAerialIndex(Number(document.getElementById("aerialSlider").value));
     renderSheets();
+    if (compareMode === "style") setCompareView(compareViewId);
   });
 });
 
@@ -863,11 +881,26 @@ function renderGallery() {
 }
 document.getElementById("gallerySearch").addEventListener("input", e => { galleryQuery = e.target.value; renderGallery(); });
 
-// TAB 3: COMPARE SLIDER
+// TAB 3: COMPARE SLIDER (pixel-exact CSS clip-path — zero width-sync squishing!)
+function renderCompareRoomBar() {
+  const bar = document.getElementById("compareRoomBar");
+  const ids = COMPARE_IDS_BY_MODE[compareMode] || COMPARE_IDS;
+  if (!ids.includes(compareViewId)) compareViewId = ids[0];
+  bar.innerHTML = ids.map(id => {
+    const v = VARIANTS["3bed"].views.find(x => x.id === id) || curViews()[0];
+    return `<button class="chip ${id === compareViewId ? "active" : ""}" data-id="${id}">#${String(id).padStart(2, "0")} ${v.label}</button>`;
+  }).join("");
+  bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setCompareView(Number(b.dataset.id))));
+}
 function setCompareView(id) {
   compareViewId = id;
   const v = VARIANTS["3bed"].views.find(x => x.id === id) || curViews()[0];
-  if (compareMode === "layout") {
+  if (compareMode === "warmstyle") {
+    document.getElementById("cmpBefore").src = `renders_slategrey_3bed/${v.file}`;
+    document.getElementById("cmpAfter").src = `renders_warmgreige_3bed/${v.file}`;
+    document.getElementById("cmpLabelLeft").textContent = "質感層次灰・三房版";
+    document.getElementById("cmpLabelRight").textContent = "晴逸暖灰人字拼・三房版";
+  } else if (compareMode === "layout") {
     document.getElementById("cmpBefore").src = `renders_slategrey/${v.file}`;
     document.getElementById("cmpAfter").src = `renders_slategrey_3bed/${v.file}`;
     document.getElementById("cmpLabelLeft").textContent = "二房＋電競書房版";
@@ -876,34 +909,33 @@ function setCompareView(id) {
     document.getElementById("cmpBefore").src = `renders_100/${v.file}`;
     document.getElementById("cmpAfter").src = `${curDir()}/${v.file}`;
     document.getElementById("cmpLabelLeft").textContent = "Fusion 暖木融合（原版）";
-    document.getElementById("cmpLabelRight").textContent = currentVariant === "3bed" ? "Slate Grey 三房餐桌電腦版" : "Slate Grey 電競書房版";
+    document.getElementById("cmpLabelRight").textContent = currentVariant === "warm3bed" ? "晴逸暖灰人字拼・三房版" : (currentVariant === "3bed" ? "Slate Grey 三房餐桌電腦版" : "Slate Grey 電競書房版");
   }
   document.querySelectorAll("#compareRoomBar button").forEach(b => b.classList.toggle("active", Number(b.dataset.id) === id));
 }
 function updateCompareSplit(pct) {
   const p = clamp(pct, 2, 98);
-  document.getElementById("cmpClip").style.width = `${p}%`;
+  const clip = `inset(0 ${100 - p}% 0 0)`;
+  const before = document.getElementById("cmpBefore");
+  before.style.clipPath = clip;
+  before.style.webkitClipPath = clip;
   document.getElementById("cmpHandle").style.left = `${p}%`;
 }
 function syncCompareImgWidth() {
-  const wrap = document.getElementById("compareWrap");
-  if (wrap && wrap.clientWidth > 0) document.getElementById("cmpBefore").style.width = `${wrap.clientWidth}px`;
+  // No-op: clip-path keeps both images identically sized at 100%x100% on all viewports
 }
 function initCompare() {
-  const bar = document.getElementById("compareRoomBar");
-  bar.innerHTML = COMPARE_IDS.map(id => {
-    const v = VARIANTS["3bed"].views.find(x => x.id === id);
-    return `<button class="chip ${id === compareViewId ? "active" : ""}" data-id="${id}">#${String(id).padStart(2, "0")} ${v.label}</button>`;
-  }).join("");
-  bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setCompareView(Number(b.dataset.id))));
+  renderCompareRoomBar();
   document.querySelectorAll("#compareModeToggle button").forEach(b => {
     b.addEventListener("click", () => {
       compareMode = b.dataset.cmode;
       document.querySelectorAll("#compareModeToggle button").forEach(x => x.classList.toggle("active", x === b));
+      renderCompareRoomBar();
       setCompareView(compareViewId);
     });
   });
   setCompareView(compareViewId);
+  updateCompareSplit(50);
 
   const wrap = document.getElementById("compareWrap");
   let dragging = false;
@@ -911,7 +943,7 @@ function initCompare() {
   wrap.addEventListener("pointerdown", e => { dragging = true; wrap.setPointerCapture(e.pointerId); move(e.clientX); });
   wrap.addEventListener("pointermove", e => { if (dragging) move(e.clientX); });
   wrap.addEventListener("pointerup", () => { dragging = false; });
-  window.addEventListener("resize", syncCompareImgWidth);
+  wrap.addEventListener("pointercancel", () => { dragging = false; });
   document.getElementById("btnOpen3Styles").addEventListener("click", () => {
     openCustomLightbox("renders_slategrey/00_COMPARE_3STYLES.webp", "三風格配色對照表", "Mono / Taupe / Fusion / Slate Grey 質感比較");
   });
@@ -927,7 +959,7 @@ function setAerialIndex(idx) {
 }
 function renderSheets() {
   const d = curDir();
-  const tag = currentVariant === "3bed" ? "三房餐桌電腦版" : "電競書房版";
+  const tag = currentVariant === "warm3bed" ? "晴逸暖灰人字拼・三房版" : (currentVariant === "3bed" ? "質感層次灰・三房版" : "電競書房版");
   const sheets = [
     { file: `${d}/00_ALL_100_POSTER.webp`, title: `全 100 視角大總覽（${tag}）`, desc: "10×10 高解析總覽（#001–#100）" },
     { file: `${d}/00_SHEET_1_001-025.webp`, title: "視角圖冊 1/4（#001–#025）", desc: "標準 18 鏡 + 玄關餐廚漫遊" },
@@ -1040,16 +1072,40 @@ window.addEventListener("keydown", e => {
 });
 
 renderExplorerZones();
-selectView(6);
+selectView(5);
 renderGalleryZones();
 renderGallery();
 initCompare();
 initAerialAndSheets();
 initSpecs();
 
-// ONE-TAKE VIDEO CONTROLS
+// ONE-TAKE VIDEO CONTROLS (Dual Style Switcher!)
 const otVid = document.getElementById("oneTakeVideo");
+const otSrc = document.getElementById("oneTakeSource");
+const otDl  = document.getElementById("vidDownloadBtn");
+const VIDEO_STYLES = {
+  warm3bed: { mp4: "D5-7F-WarmGreige-3Bed-OneTake.mp4", poster: "renders_warmgreige_3bed/005_MEDIA.webp" },
+  "3bed":   { mp4: "D5-7F-SlateGrey-3Bed-OneTake.mp4",  poster: "renders_slategrey_3bed/006_DINING.webp" },
+};
 if (otVid) {
+  document.querySelectorAll("#vidStyleToggle button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cfg = VIDEO_STYLES[btn.dataset.vstyle];
+      if (!cfg) return;
+      const curT = otVid.currentTime || 0;
+      const wasPlaying = !otVid.paused;
+      otVid.poster = cfg.poster;
+      if (otSrc) otSrc.src = cfg.mp4;
+      otVid.src = cfg.mp4;
+      if (otDl) otDl.href = cfg.mp4;
+      otVid.load();
+      otVid.addEventListener("loadedmetadata", () => {
+        otVid.currentTime = Math.min(curT, otVid.duration || curT);
+        if (wasPlaying) otVid.play().catch(() => {});
+      }, { once: true });
+      document.querySelectorAll("#vidStyleToggle button").forEach(b => b.classList.toggle("active", b === btn));
+    });
+  });
   document.querySelectorAll("#vidChapterBar button").forEach(btn => {
     btn.addEventListener("click", () => {
       otVid.currentTime = Number(btn.dataset.t);
