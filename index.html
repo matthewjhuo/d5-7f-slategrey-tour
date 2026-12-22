@@ -288,6 +288,27 @@
   table.audit tr:last-child td { border-bottom: none; }
   .status-ok { color: #67d598; font-weight: 700; }
 
+  /* Renovation Checklist Tab */
+  .reno-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .reno-kpi { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .reno-kpi-label { font-size: 12px; color: var(--text-dim); }
+  .reno-kpi-val { font-size: 22px; font-weight: 800; color: var(--text); margin-top: 3px; }
+  .reno-kpi-val.accent { color: var(--accent); }
+  .reno-kpi-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+  .reno-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .reno-check { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+  .reno-row-done td { opacity: 0.52; }
+  .reno-row-done .reno-item-title { text-decoration: line-through; }
+  .reno-cat-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(217,138,78,0.14); color: #f0b07a; white-space: nowrap; }
+  .reno-ver-tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 700; background: rgba(124,179,216,0.14); color: var(--cool); margin-left: 6px; white-space: nowrap; }
+  .reno-quote-in { width: 112px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border-strong); background: #14171c; color: var(--text); font-size: 12.5px; text-align: right; font-family: inherit; }
+  .reno-quote-in:focus { outline: none; border-color: var(--accent); }
+  .reno-dl-btn { padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: 0.16s; }
+  .reno-dl-btn.primary { background: var(--accent); color: #111; }
+  .reno-dl-btn.primary:hover { filter: brightness(1.08); }
+  .reno-dl-btn.ghost { background: var(--bg-card); color: var(--text); border: 1px solid var(--border-strong); }
+  .reno-dl-btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
   .lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(9, 11, 14, 0.95); backdrop-filter: blur(16px); display: none; flex-direction: column; }
   .lightbox.open { display: flex; }
   .lb-head { padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
@@ -328,6 +349,7 @@
       <button data-tab="compare">格局＆風格對比</button>
       <button data-tab="aerial">剖牆鳥瞰 & 圖冊</button>
       <button data-tab="specs">家電清單 & 實景核對</button>
+      <button data-tab="renovation">📋 裝潢清單</button>
     </nav>
   </div>
 </header>
@@ -555,6 +577,66 @@
       </table>
     </div>
   </section>
+
+  <!-- TAB 6: INTERACTIVE RENOVATION & QUOTE CHECKLIST -->
+  <section id="tab-renovation" class="panel">
+    <div class="sec-head">
+      <div>
+        <h2>📋 全室裝潢工程、系統櫃尺寸與採購清單</h2>
+        <p id="renoSubtitle">依據 DWG 與 3D 實景建模自動連動目前選擇版本（支援工程分類篩選、勾選進度自動記憶、報價即時加總、點擊視角直接看圖）。</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <div class="toggle-group" id="renoScopeToggle">
+          <button class="active" data-scope="current">依目前版本篩選</button>
+          <button data-scope="all">顯示全三版本項目</button>
+        </div>
+        <button class="reno-dl-btn primary" id="btnExportRenoCsv" type="button">⬇ 下載 Excel 報價表 (.csv)</button>
+        <a class="reno-dl-btn ghost" href="裝潢清單_D5-7F.md" download>⬇ 下載清單 (.md)</a>
+      </div>
+    </div>
+
+    <div class="reno-kpis">
+      <div class="reno-kpi">
+        <div class="reno-kpi-label">目前版本裝潢與採購項數</div>
+        <div class="reno-kpi-val" id="renoKpiTotal">0 項</div>
+        <div class="reno-kpi-sub" id="renoKpiArea">公區約 11.9 坪・私區約 8.1 坪（合計 ~20 坪）</div>
+      </div>
+      <div class="reno-kpi">
+        <div class="reno-kpi-label">已確認／完成進度</div>
+        <div class="reno-kpi-val" id="renoKpiDone">0 / 0</div>
+        <div class="reno-kpi-sub">勾選與報價自動儲存在本機瀏覽器</div>
+      </div>
+      <div class="reno-kpi">
+        <div class="reno-kpi-label">已填廠商報價合計（目前版本）</div>
+        <div class="reno-kpi-val accent" id="renoKpiBudget">NT$ 0</div>
+        <div class="reno-kpi-sub" id="renoKpiQuotedCount">尚未填入報價項目</div>
+      </div>
+    </div>
+
+    <div class="reno-toolbar">
+      <div class="zone-bar" id="renoCatBar" style="margin-bottom:0;"></div>
+      <input class="search-input" id="renoSearch" type="search" placeholder="搜尋工項、櫃體、尺寸或空間（如：餐邊櫃、鞋櫃、冷氣）..." />
+    </div>
+
+    <div class="audit-table-wrap">
+      <table class="audit">
+        <thead>
+          <tr>
+            <th style="width:42px;">確認</th>
+            <th style="width:92px;">編號 / 分類</th>
+            <th style="width:120px;">空間</th>
+            <th style="min-width:190px;">項目名稱</th>
+            <th style="min-width:210px;">規格與實測尺寸</th>
+            <th style="min-width:220px;">材質與現場核對重點</th>
+            <th style="width:82px;">數量</th>
+            <th style="width:92px;">看 3D 圖</th>
+            <th style="width:130px; text-align:right;">廠商報價 (NT$)</th>
+          </tr>
+        </thead>
+        <tbody id="renoTableBody"></tbody>
+      </table>
+    </div>
+  </section>
 </main>
 
 <div class="lightbox" id="lightbox">
@@ -709,6 +791,7 @@ document.querySelectorAll("#variantSwitch button").forEach(btn => {
     renderGallery();
     setAerialIndex(Number(document.getElementById("aerialSlider").value));
     renderSheets();
+    if (typeof renderRenovation === "function") renderRenovation();
     if (compareMode === "style") setCompareView(compareViewId);
   });
 });
@@ -1153,6 +1236,209 @@ if (otVid) {
     btns.forEach((b, i) => b.classList.toggle("active", i === activeIdx));
   });
 }
+
+// =========================================================
+// TAB 6: INTERACTIVE RENOVATION & QUOTE CHECKLIST
+// =========================================================
+const RENO_CATS = ["全部", "基礎地坪", "空調與天花", "木作與門片", "系統櫃明細", "水電與照明", "窗簾與軟裝", "全室家電"];
+const RENO_ITEMS = [
+  { id:"B01", cat:"基礎地坪", zone:"全室", name:"保護工程與完工細清", spec:"全戶（含梯廳／電梯／大門／廚衛／鋁窗）", note:"防潮布＋瓦楞板＋夾板雙層保護，完工含粗清與細清", qty:"1 式", vers:["std","3bed","warm3bed"], view:1 },
+  { id:"B02", cat:"基礎地坪", zone:"玄關", name:"落塵區止滑磚", spec:"約 1.1 坪", note:"淺灰仿水泥止滑磚＋金屬收邊條（依交屋現況評估覆蓋或重鋪）", qty:"1.1 坪", vers:["std","3bed","warm3bed"], view:2 },
+  { id:"B03", cat:"基礎地坪", zone:"公區（客餐廚）", name:"公區微水泥／銀灰石紋大磚", spec:"約 10.8 坪（含落塵合計 11.9 坪）", note:"質感層次灰版專用：淺灰白微水泥大磚／銀灰霧石磚", qty:"10.8 坪", vers:["std","3bed"], view:3 },
+  { id:"B03W", cat:"基礎地坪", zone:"公區（客餐）", name:"公區晴逸暖灰人字拼木地板", spec:"約 9.2 坪（廚房維持原磚）", note:"晴逸暖灰版專用：溫潤淺暖灰橡木人字拼超耐磨木地板", qty:"9.2 坪", vers:["warm3bed"], view:3 },
+  { id:"B04", cat:"基礎地坪", zone:"走道＋三房", name:"私區超耐磨木地板", spec:"約 8.1 坪（26.8 m²）", note:"淺白漂白橡木超耐磨木地板＋防潮墊＋異材質金屬收邊", qty:"8.1 坪", vers:["std","3bed","warm3bed"], view:9 },
+  { id:"B05", cat:"基礎地坪", zone:"全室", name:"全室牆面與天花油漆", spec:"全室批土整平＋二底二度", note:"柔霧白乳膠漆（暖灰版可微調燕麥白）", qty:"1 式", vers:["std","3bed","warm3bed"], view:4 },
+
+  { id:"A01", cat:"空調與天花", zone:"全室（5 區）", name:"吊隱式冷氣設備與安裝", spec:"客廳／餐廳／主臥／次臥一／書房(次二)", note:"含銅管、排水、線型出風口、迴風檢修口；核對工作陽台室外機空間", qty:"5 台", vers:["std","3bed","warm3bed"], view:38 },
+  { id:"A02", cat:"空調與天花", zone:"全室", name:"全熱／淨流換氣系統管路", spec:"前陽台進氣＋工作陽台排氣＋室內面板", note:"與冷氣風管同步放樣避開結構大樑，含嵌入式面板與導流清淨機", qty:"1 式", vers:["std","3bed","warm3bed"], view:38 },
+  { id:"A03", cat:"空調與天花", zone:"全室", name:"平釘天花板與建築包樑", spec:"餐廳西牆包樑下緣 Z = 248 cm", note:"含客廳右側分戶樑包覆；西牆冷氣迴風口下方櫃體不可封頂", qty:"1 式", vers:["std","3bed","warm3bed"], view:24 },
+  { id:"A04", cat:"空調與天花", zone:"客廳／走道／各房", name:"間接燈槽與窗簾盒", spec:"客廳天花／走道線性光槽／4 處窗簾盒", note:"雙軌窗簾盒淨寬建議 ≥ 22 cm；木百葉盒 ≥ 12 cm", qty:"1 式", vers:["std","3bed","warm3bed"], view:38 },
+
+  { id:"W01", cat:"木作與門片", zone:"客廳", name:"電視主牆造型", spec:"寬 306 × 高 253 cm", note:"細灰紋雲紋白石（大板薄磚或特殊灰泥漆）＋窄段炭黑格柵＋側洗暖光", qty:"1 式", vers:["std","3bed","warm3bed"], view:5 },
+  { id:"W02", cat:"木作與門片", zone:"廚房入口", name:"細黑鋁框格紋玻璃門", spec:"門片 76 × 215 cm（向廚房北側內開）", note:"細黑鋁框配清玻／灰玻格紋；內開後距藍圈冰箱保留 69 cm 淨距", qty:"1 樘", vers:["std","3bed","warm3bed"], view:39 },
+  { id:"W03", cat:"木作與門片", zone:"臥室走道", name:"主臥入口圓弧端景牆", spec:"走道盡頭主臥門內側", note:"中霧面柔灰烤漆圓弧造型＋垂直暖光洗牆，兼顧隱私與視覺收斂", qty:"1 式", vers:["std","3bed","warm3bed"], view:47 },
+  { id:"W04", cat:"木作與門片", zone:"主臥", name:"床頭圓弧間接光飾板", spec:"保留原隔牆之薄型圓弧飾板", note:"深灰橫紋床頭板＋上緣及右上圓角暖白間接光槽；施工前核對開關位", qty:"1 式", vers:["std","3bed","warm3bed"], view:18 },
+  { id:"W05", cat:"木作與門片", zone:"次臥一", name:"圓角床頭背板", spec:"依床寬客製", note:"淺灰圓角木作飾板", qty:"1 式", vers:["std","3bed","warm3bed"], view:12 },
+  { id:"W06", cat:"木作與門片", zone:"全室房門", name:"室內房門改色（選配）", spec:"主臥／次一／書房(次二)／雙衛共 5 扇", note:"依交屋原色評估貼膜或烤漆改「中霧面柔灰」與臥室衣櫃同調", qty:"5 扇", vers:["std","3bed","warm3bed"], view:9 },
+
+  { id:"C01", cat:"系統櫃明細", zone:"玄關", name:"整面懸浮鞋櫃（大門正對面）", spec:"219 × 35 × 255 cm（底懸浮 18 cm）", note:"深度嚴控 35 cm（保 114.5 cm 開門淨距）；五門對稱、中段霧白石英石暖光壁龕、底燈", qty:"7.3 尺", vers:["std","3bed","warm3bed"], view:2 },
+  { id:"C02", cat:"系統櫃明細", zone:"玄關東側", name:"穿鞋凳＋矮櫃＋白上吊櫃", spec:"矮櫃 78×35×80＋穿鞋凳 57 cm＋上吊櫃", note:"電箱／弱電箱完全留白好檢修，正下方留空放置掃拖機器人集塵基座", qty:"1 式", vers:["std","3bed","warm3bed"], view:19 },
+  { id:"C03", cat:"系統櫃明細", zone:"客廳", name:"懸浮炭黑電視低櫃", spec:"285 × 37 × 28 cm（離地約 10 cm）", note:"深石紋灰／炭黑懸浮櫃，整合聲霸、PS5／Switch 走線與隱藏插座", qty:"9.5 尺", vers:["std","3bed","warm3bed"], view:33 },
+  { id:"C04", cat:"系統櫃明細", zone:"餐廳東牆", name:"咖啡吧餐邊櫃＋煙燻玻璃吊櫃", spec:"164 × 44–49 × 270 cm", note:"深石紋灰下櫃＋紅酒櫃位＋霧白石英石檯面＋三格煙燻玻璃展示吊櫃＋頂天封門櫃", qty:"5.5 尺", vers:["std","3bed","warm3bed"], view:7 },
+  { id:"C05S", cat:"系統櫃明細", zone:"餐廳西牆", name:"懸浮矮餐邊櫃＋雙層胡桃木暖光層板", spec:"下櫃 196×36×88（懸浮 18）＋層板 176/136 cm", note:"電競書房版專用：四門中段雙抽、霧黑無把手凹槽、霧白石英石檯面、3 組暖光燈帶；避開雙開關與 248 cm 冷氣迴風口", qty:"6.5 尺", vers:["std"], view:24 },
+  { id:"C05B", cat:"系統櫃明細", zone:"餐廳西牆", name:"深石紋灰電腦背板＋胡桃木暖光層板", spec:"寬 158 cm（配合雙螢幕升降桌）", note:"三房版專用：緊貼西牆對齊 DWG FL+30 cm 雙連插座，與四人餐桌錯位不干涉", qty:"5.3 尺", vers:["3bed","warm3bed"], view:6 },
+  { id:"C06", cat:"系統櫃明細", zone:"廚房（紅圈）", name:"白色雙層電器高櫃", spec:"60 × 60 × 258 cm", note:"白色亮面同建商廚具；上格蒸烤微波爐、下格抽拉炊飯盤（對齊 FL+140/+90 專插）", qty:"2.0 尺", vers:["std","3bed","warm3bed"], view:8 },
+  { id:"C07", cat:"系統櫃明細", zone:"廚房（藍圈）", name:"冰箱上方雙門吊櫃", spec:"80 × 60 × 55 cm", note:"白色亮面門片，搭配 74 cm 多門冰箱預留散熱縫", qty:"2.7 尺", vers:["std","3bed","warm3bed"], view:8 },
+  { id:"C08", cat:"系統櫃明細", zone:"主臥", name:"系統衣櫃＋梳妝鏡台", spec:"總寬約 160 × 63 × 273 cm", note:"中霧面柔灰烤漆；東北內凹位精準預留 45×60×186 cm 嵌入霧鏡電子衣櫥", qty:"5.3 尺", vers:["std","3bed","warm3bed"], view:11 },
+  { id:"C09", cat:"系統櫃明細", zone:"次臥一", name:"頂天系統衣櫃＋靠牆書桌", spec:"雙門柔灰衣櫃＋胡桃木書桌", note:"桌緣距床架約 42 cm，若常用書桌建議改折疊或上掀式桌板", qty:"1 式", vers:["std","3bed","warm3bed"], view:12 },
+  { id:"C10S", cat:"系統櫃明細", zone:"電競書房", name:"礦物灰背板＋頂天系統展示吊櫃", spec:"配合房內 190 × 326 cm 牆寬", note:"電競書房版專用：搭配 180 cm 雙螢幕電動升降桌與理線槽", qty:"1 式", vers:["std"], view:13 },
+  { id:"C10B", cat:"系統櫃明細", zone:"次臥二", name:"頂天三門柔灰衣櫃＋懸浮床頭櫃", spec:"衣櫃深 58 cm（避開房門內開弧線）", note:"三房版專用：搭配 3.5 尺抽屜床與軟包床頭暖光", qty:"1 式", vers:["3bed","warm3bed"], view:13 },
+  { id:"C11", cat:"系統櫃明細", zone:"雙衛浴", name:"鏡櫃與浴櫃微調（選配）", spec:"主客衛沿用建商現況為主", note:"核對主衛鏡櫃上下洗牆光與浴櫃門片貼膜升級需求", qty:"1 式", vers:["std","3bed","warm3bed"], view:14 },
+  { id:"C12", cat:"系統櫃明細", zone:"工作陽台", name:"洗衣區收納層板與掛桿", spec:"深灰層板＋不鏽鋼掛桿", note:"集中收納洗衣用品，避開熱水器管線與三合一門開門弧線", qty:"1 式", vers:["std","3bed","warm3bed"], view:17 },
+
+  { id:"E01", cat:"水電與照明", zone:"餐廳東／西牆", name:"咖啡吧與餐邊櫃新增專迴插座", spec:"咖啡吧專迴＋西牆檯面霧黑插座", note:"西牆由原 FL+30 cm 雙連插座引上；咖啡吧核對插頭深度與上方加水高度", qty:"1 式", vers:["std","3bed","warm3bed"], view:7 },
+  { id:"E02", cat:"水電與照明", zone:"全室", name:"設備／家電電源與弱電配線", spec:"掃拖機／電視牆暗管／電子衣櫥／免治／書房網路", note:"電視牆與書房佈 Cat.6A 有線網路孔＋隱藏線槽；主臥床尾預留壁掛電視電源訊號", qty:"1 式", vers:["std","3bed","warm3bed"], view:5 },
+  { id:"E03", cat:"水電與照明", zone:"全室", name:"嵌燈與全室間接 LED 燈帶", spec:"防眩深杯嵌燈＋鋁槽 LED 條燈（3600K–4000K）", note:"含玄關、咖啡吧、西牆餐邊櫃、電視牆、走道與主臥變壓器配置", qty:"1 式", vers:["std","3bed","warm3bed"], view:38 },
+  { id:"E04", cat:"水電與照明", zone:"餐廳／主臥／書房", name:"造型主燈採購與安裝", spec:"薄盤吊燈×1＋主臥球形吊燈×1＋壁燈／床頭燈×1", note:"電競書房版餐廳吊點對齊移位後餐桌中心（南移 40／東移 8 cm）", qty:"3 盞", vers:["std","3bed","warm3bed"], view:6 },
+
+  { id:"F01", cat:"窗簾與軟裝", zone:"客廳／主臥", name:"雙層遮光布簾＋柔光白紗", spec:"客廳西窗＋主臥落地窗", note:"炭灰遮光蛇行簾＋白紗（雙軌），柔化西曬兼顧遮光", qty:"2 窗", vers:["std","3bed","warm3bed"], view:36 },
+  { id:"F02", cat:"窗簾與軟裝", zone:"次臥一／書房(次二)", name:"煙灰／霧灰木百葉簾", spec:"兩間次臥窗戶", note:"調節採光且不佔室內空間", qty:"2 窗", vers:["std","3bed","warm3bed"], view:68 },
+  { id:"F03", cat:"窗簾與軟裝", zone:"客廳", name:"沙發、茶几與羊毛地毯", spec:"鴿灰低背布沙發 250 cm＋胡桃木圓茶几＋淺灰地毯", note:"茶几與電視低櫃保約 102 cm 通往前陽台動線", qty:"1 組", vers:["std","3bed","warm3bed"], view:4 },
+  { id:"F04", cat:"窗簾與軟裝", zone:"餐廳", name:"四人餐桌與跳色皮餐椅", spec:"140 × 78 cm 霧白石英石餐桌＋皮餐椅 × 4", note:"焦糖棕 × 2＋莫蘭迪灰棕 × 2（電競版餐桌南移 40／東移 8 cm 保留 123 cm 廚房出口）", qty:"1 組", vers:["std","3bed","warm3bed"], view:6 },
+  { id:"F05", cat:"窗簾與軟裝", zone:"主臥／次臥一", name:"臥室床組與織品軟裝", spec:"主臥雙人深灰布床組＋次臥一單人抽屜臥榻床組", note:"含床墊、焦糖暖橘抱枕、次臥圓凳", qty:"2 組", vers:["std","3bed","warm3bed"], view:10 },
+  { id:"F06S", cat:"窗簾與軟裝", zone:"電競書房", name:"180 cm 電動升降桌＋人體工學椅", spec:"180 × 75 cm 桌板＋雙螢幕支臂", note:"電競書房版專用獨立工作站", qty:"1 組", vers:["std"], view:72 },
+  { id:"F06B", cat:"窗簾與軟裝", zone:"餐廳／次臥二", name:"158 cm 升降桌＋次臥二 3.5 尺床組", spec:"餐廳 158 cm 升降桌椅＋次臥二 3.5 尺抽屜床", note:"三房版專用配置", qty:"1 組", vers:["3bed","warm3bed"], view:13 },
+  { id:"F07", cat:"窗簾與軟裝", zone:"前陽台", name:"戶外休閒茶座", spec:"灰色坐凳＋灰白石紋圓桌", note:"靠側牆擺放，避開水龍頭與落水口", qty:"1 組", vers:["std","3bed","warm3bed"], view:16 },
+
+  { id:"P01", cat:"全室家電", zone:"玄關", name:"掃拖機器人（含自動集塵基座）", spec:"置於玄關電箱下方專屬留白位", note:"玄關鞋櫃與餐廳西牆餐邊櫃底皆留 18 cm 懸浮可供進出", qty:"1 台", vers:["std","3bed","warm3bed"], view:2 },
+  { id:"P02", cat:"全室家電", zone:"客廳", name:"75 吋智慧電視＋聲霸", spec:"壁掛於 306 cm 電視牆，聲霸放懸浮櫃面", note:"預先確認壁掛架厚度、電源與 HDMI 線槽位置", qty:"1 組", vers:["std","3bed","warm3bed"], view:5 },
+  { id:"P03", cat:"全室家電", zone:"客廳／三房", name:"空氣清淨機×3、除濕機×2、循環扇×2", spec:"客廳／主臥／次一／書房(次二)分室配置", note:"次臥一除濕清淨機避開房門開啟弧線 56 cm", qty:"7 台", vers:["std","3bed","warm3bed"], view:4 },
+  { id:"P04", cat:"全室家電", zone:"咖啡吧／餐邊", name:"咖啡吧家電＋嵌入式恆溫紅酒櫃", spec:"義式機／磨豆機／瞬熱淨飲機／快煮壺／紅酒櫃", note:"紅酒櫃需先選定機型尺寸與散熱縫再交系統櫃開孔", qty:"1 組", vers:["std","3bed","warm3bed"], view:26 },
+  { id:"P05", cat:"全室家電", zone:"廚房", name:"74 cm 變頻多門冰箱＋廚房家電", spec:"冰箱(≤74 cm)／蒸烤微波爐／IH 電子鍋／氣炸鍋／RO 淨水器", note:"瓦斯爐、斜背油煙機與落地黑玻烘碗機沿用建商配附", qty:"1 組", vers:["std","3bed","warm3bed"], view:8 },
+  { id:"P06", cat:"全室家電", zone:"主臥", name:"霧鏡智慧電子衣櫥（LG Styler 尺寸）", spec:"約 44.5 × 58.5 × 185 cm", note:"精準嵌入主臥東北內凹位，不干涉任何門片開合", qty:"1 台", vers:["std","3bed","warm3bed"], view:11 },
+  { id:"P07", cat:"全室家電", zone:"雙衛浴", name:"免治馬桶座（含壁掛遙控）", spec:"主衛＋客衛各 1 台", note:"交屋確認建商馬桶型號與電源插座位置", qty:"2 台", vers:["std","3bed","warm3bed"], view:14 },
+  { id:"P08", cat:"全室家電", zone:"工作陽台", name:"疊放洗烘衣機＋電動升降 LED 曬衣架", spec:"核對陽台排水、熱水器與開門弧線", note:"白色洗烘疊放機組，保留維修與開門空間", qty:"1 組", vers:["std","3bed","warm3bed"], view:17 },
+];
+
+const RENO_STORE_KEY = "d5_7f_reno_state_v1";
+let renoState = { checks: {}, quotes: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(RENO_STORE_KEY) || "{}");
+  if (saved && typeof saved === "object") {
+    renoState.checks = saved.checks || {};
+    renoState.quotes = saved.quotes || {};
+  }
+} catch (_) {}
+function saveRenoState() {
+  try { localStorage.setItem(RENO_STORE_KEY, JSON.stringify(renoState)); } catch (_) {}
+}
+
+let renoCat = "全部";
+let renoScope = "current"; // "current" | "all"
+let renoQuery = "";
+
+function renoVersionLabel(vers) {
+  if (vers.length === 3) return "";
+  if (vers.length === 1 && vers[0] === "std") return "電競書房版";
+  if (vers.length === 1 && vers[0] === "warm3bed") return "晴逸暖灰版";
+  if (vers.includes("3bed") && vers.includes("warm3bed")) return "三房版";
+  if (vers.includes("std") && vers.includes("3bed")) return "質感層次灰";
+  return vers.join("/");
+}
+
+function getScopedRenoItems() {
+  return RENO_ITEMS.filter(it => renoScope === "all" || it.vers.includes(currentVariant));
+}
+
+function updateRenoKpis() {
+  const scoped = getScopedRenoItems();
+  const doneCnt = scoped.filter(it => !!renoState.checks[it.id]).length;
+  let sum = 0, quotedCnt = 0;
+  scoped.forEach(it => {
+    const raw = Number(String(renoState.quotes[it.id] || "").replace(/[^\d.-]/g, ""));
+    if (Number.isFinite(raw) && raw > 0) { sum += raw; quotedCnt++; }
+  });
+  const verName = currentVariant === "warm3bed" ? "晴逸暖灰人字拼・三房版" : (currentVariant === "3bed" ? "質感層次灰・三房版" : "質感層次灰・電競書房版");
+  document.getElementById("renoSubtitle").textContent = `目前對照版本：${verName}（切換上方橘色開關可即時切換對應工項與尺寸；勾選與報價自動儲存在本機）。`;
+  document.getElementById("renoKpiTotal").textContent = `${scoped.length} 項`;
+  document.getElementById("renoKpiDone").textContent = `${doneCnt} / ${scoped.length}`;
+  document.getElementById("renoKpiBudget").textContent = `NT$ ${Math.round(sum).toLocaleString("zh-TW")}`;
+  document.getElementById("renoKpiQuotedCount").textContent = quotedCnt > 0 ? `已填入 ${quotedCnt} / ${scoped.length} 項報價` : "尚未填入報價項目（可直接在右側欄位輸入）";
+}
+
+function renderRenovation() {
+  const catBar = document.getElementById("renoCatBar");
+  const scoped = getScopedRenoItems();
+  catBar.innerHTML = RENO_CATS.map(c => {
+    const cnt = c === "全部" ? scoped.length : scoped.filter(it => it.cat === c).length;
+    return `<button class="chip ${renoCat === c ? "active" : ""}" data-rcat="${c}">${c} (${cnt})</button>`;
+  }).join("");
+  catBar.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => { renoCat = b.dataset.rcat; renderRenovation(); });
+  });
+
+  const q = renoQuery.trim().toLowerCase();
+  const filtered = scoped.filter(it => {
+    if (renoCat !== "全部" && it.cat !== renoCat) return false;
+    if (!q) return true;
+    return `${it.id} ${it.cat} ${it.zone} ${it.name} ${it.spec} ${it.note}`.toLowerCase().includes(q);
+  });
+
+  const tbody = document.getElementById("renoTableBody");
+  tbody.innerHTML = filtered.map(it => {
+    const checked = !!renoState.checks[it.id];
+    const qval = renoState.quotes[it.id] || "";
+    const vtag = renoVersionLabel(it.vers);
+    return `<tr class="${checked ? "reno-row-done" : ""}" data-rid="${it.id}">
+      <td><input type="checkbox" class="reno-check" data-rid="${it.id}" ${checked ? "checked" : ""} /></td>
+      <td><div style="font-weight:700; font-size:12px; color:var(--text-dim);">${it.id}</div><span class="reno-cat-tag">${it.cat}</span></td>
+      <td><b>${it.zone}</b></td>
+      <td class="reno-item-title"><b>${it.name}</b>${vtag ? `<span class="reno-ver-tag">${vtag}</span>` : ""}</td>
+      <td style="color:#d8e1ee;">${it.spec}</td>
+      <td style="color:var(--text-dim); font-size:12.3px;">${it.note}</td>
+      <td style="white-space:nowrap;">${it.qty}</td>
+      <td><button class="btn-jump" data-rview="${it.view}">#${String(it.view).padStart(3,"0")} →</button></td>
+      <td style="text-align:right;"><input type="number" min="0" step="500" class="reno-quote-in" data-rqid="${it.id}" value="${qval}" placeholder="輸入金額" /></td>
+    </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll(".reno-check").forEach(cb => {
+    cb.addEventListener("change", () => {
+      renoState.checks[cb.dataset.rid] = cb.checked;
+      saveRenoState();
+      cb.closest("tr").classList.toggle("reno-row-done", cb.checked);
+      updateRenoKpis();
+    });
+  });
+  tbody.querySelectorAll(".reno-quote-in").forEach(inp => {
+    inp.addEventListener("input", () => {
+      renoState.quotes[inp.dataset.rqid] = inp.value;
+      saveRenoState();
+      updateRenoKpis();
+    });
+  });
+  tbody.querySelectorAll("[data-rview]").forEach(btn => {
+    btn.addEventListener("click", () => openViewLightbox(Number(btn.dataset.rview), curViews()));
+  });
+
+  updateRenoKpis();
+}
+
+document.querySelectorAll("#renoScopeToggle button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    renoScope = btn.dataset.scope;
+    document.querySelectorAll("#renoScopeToggle button").forEach(b => b.classList.toggle("active", b === btn));
+    renderRenovation();
+  });
+});
+const renoSearchEl = document.getElementById("renoSearch");
+if (renoSearchEl) renoSearchEl.addEventListener("input", e => { renoQuery = e.target.value; renderRenovation(); });
+
+const btnExportCsv = document.getElementById("btnExportRenoCsv");
+if (btnExportCsv) {
+  btnExportCsv.addEventListener("click", () => {
+    const scoped = getScopedRenoItems();
+    const esc = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
+    const header = ["編號","工程分類","空間","項目名稱","規格與實測尺寸","材質與現場核對重點","數量","適用版本","已確認","廠商報價(NT$)"];
+    const lines = [header.map(esc).join(",")];
+    scoped.forEach(it => {
+      lines.push([
+        it.id, it.cat, it.zone, it.name, it.spec, it.note, it.qty,
+        renoVersionLabel(it.vers) || "全版本",
+        renoState.checks[it.id] ? "✓" : "",
+        renoState.quotes[it.id] || ""
+      ].map(esc).join(","));
+    });
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `裝潢報價追蹤表_D5-7F_${currentVariant}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+}
+
+renderRenovation();
 </script>
 </body>
 </html>
