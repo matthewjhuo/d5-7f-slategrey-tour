@@ -405,13 +405,14 @@
   <section id="tab-video" class="panel">
     <div class="sec-head">
       <div>
-        <h2>🎬 3D 一鏡到底全室深度漫遊（84 秒 • 24fps HD • 雙風格同步對照）</h2>
-        <p>Cycles 寫實光影真實 3D 連續運鏡，全室 8 扇門片與陽台拉門依 DWG 真實鉸鏈／軌道開啟，一鏡無剪接深入玄關穿鞋凳、咖啡吧特寫、餐廳電腦區、客廳正視電視牆、前陽台、廚房雙側與紅圈電器櫃、工作陽台、雙衛浴、雙次臥繞行與主臥 360° 全視角環景。</p>
+        <h2>🎬 3D 全屋高空鳥瞰 ＋ 16mm 超廣角高低視角漫遊（99 秒 • 24fps HD • 三版本同步對照）</h2>
+        <p>片頭 14 秒<strong>去天花板 3D 全屋四向高空鳥瞰</strong>一次看遍全室格局與所有家具家電，0.75 秒柔順淡入後全面採用 <strong>16mm 建築超廣角</strong>，於每個空間最寬對角停留慢速做<strong>低角（0.80m）↔ 高角（2.08m）完整升降環拍</strong>，確保每件家具、家電、電器櫃、衣櫃與衛浴完整入鏡絕不掠過！</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <div class="toggle-group" id="vidStyleToggle">
-          <button class="active" data-vstyle="warm3bed">晴逸暖灰人字拼版</button>
-          <button data-vstyle="3bed">質感層次灰版</button>
+          <button class="active" data-vstyle="warm3bed">晴逸暖灰・三房版</button>
+          <button data-vstyle="3bed">質感層次灰・三房版</button>
+          <button data-vstyle="studio">質感層次灰・電競書房版</button>
         </div>
         <div class="toggle-group" id="vidSpeedToggle">
           <button data-rate="0.75">0.75×</button>
@@ -430,23 +431,25 @@
         </video>
       </div>
       <div style="padding:16px 20px; border-top:1px solid var(--border);">
-        <div style="font-size:12px; color:var(--text-dim); margin-bottom:10px; font-weight:600; letter-spacing:0.04em;">點擊下方空間章節快速跳轉：</div>
+        <div style="font-size:12px; color:var(--text-dim); margin-bottom:10px; font-weight:600; letter-spacing:0.04em;">點擊下方鳥瞰＆各室高低視角章節快速跳轉：</div>
         <div class="zone-bar" id="vidChapterBar" style="margin-bottom:0;">
-          <button class="chip active" data-t="0">00:00 玄關＆鞋櫃穿鞋凳</button>
-          <button class="chip" data-t="7.2">00:07 咖啡吧正面特寫</button>
-          <button class="chip" data-t="11.2">00:11 餐廳餐桌＆電腦區</button>
-          <button class="chip" data-t="16.0">00:16 客廳全景</button>
-          <button class="chip" data-t="20.0">00:20 沙發正視電視牆</button>
-          <button class="chip" data-t="26.5">00:26 前陽台茶座</button>
-          <button class="chip" data-t="34.5">00:34 廚房水槽＆油煙機</button>
-          <button class="chip" data-t="40.5">00:40 工作陽台＆曬衣架</button>
-          <button class="chip" data-t="44.8">00:45 紅圈雙層電器櫃</button>
-          <button class="chip" data-t="48.2">00:48 臥室走道</button>
-          <button class="chip" data-t="51.2">00:51 客衛浴環拍</button>
-          <button class="chip" data-t="56.5">00:56 次臥二＆三門衣櫃</button>
-          <button class="chip" data-t="63.8">01:04 次臥一＆書桌衣櫃</button>
-          <button class="chip" data-t="72.0">01:12 主衛浴</button>
-          <button class="chip" data-t="75.5">01:15 主臥 360° 全環景</button>
+          <button class="chip active" data-t="0">00:00 3D 全屋鳥瞰四向環繞</button>
+          <button class="chip" data-t="14.2">00:14 玄關＆整面鞋櫃（低→高）</button>
+          <button class="chip" data-t="21.0">00:21 咖啡吧全牆特寫</button>
+          <button class="chip" id="vidChDining" data-t="25.0">00:25 餐廳高低＆電腦區</button>
+          <button class="chip" data-t="32.0">00:32 客廳高空大景</button>
+          <button class="chip" data-t="37.2">00:37 客廳超低角地台＆電視牆</button>
+          <button class="chip" data-t="44.8">00:45 前陽台高低茶座</button>
+          <button class="chip" data-t="49.2">00:49 客餐廳高角景深回望</button>
+          <button class="chip" data-t="52.8">00:53 廚房雙側全景（低→高）</button>
+          <button class="chip" data-t="57.8">00:58 工作陽台＆曬衣架</button>
+          <button class="chip" data-t="61.0">01:01 紅圈雙層電器櫃</button>
+          <button class="chip" data-t="64.0">01:04 臥室走道高視角</button>
+          <button class="chip" data-t="67.2">01:07 客衛浴高低全覽</button>
+          <button class="chip" id="vidChRoom3" data-t="71.5">01:12 次臥二全室高低環拍</button>
+          <button class="chip" data-t="81.8">01:22 次臥一全室高低俯瞰</button>
+          <button class="chip" data-t="89.5">01:30 主衛浴高低全覽</button>
+          <button class="chip" data-t="93.0">01:33 主臥雙角落高低全景</button>
         </div>
       </div>
     </div>
@@ -1082,13 +1085,31 @@ initCompare();
 initAerialAndSheets();
 initSpecs();
 
-// ONE-TAKE VIDEO CONTROLS (Dual Style Switcher!)
+// ONE-TAKE VIDEO CONTROLS (3-Edition HiLow Switcher: WarmGreige 3Bed / SlateGrey 3Bed / SlateGrey Gaming Studio!)
 const otVid = document.getElementById("oneTakeVideo");
 const otSrc = document.getElementById("oneTakeSource");
 const otDl  = document.getElementById("vidDownloadBtn");
+const chDining = document.getElementById("vidChDining");
+const chRoom3  = document.getElementById("vidChRoom3");
 const VIDEO_STYLES = {
-  warm3bed: { mp4: "D5-7F-WarmGreige-3Bed-OneTake.mp4", poster: "renders_warmgreige_3bed/005_MEDIA.webp" },
-  "3bed":   { mp4: "D5-7F-SlateGrey-3Bed-OneTake.mp4",  poster: "renders_slategrey_3bed/006_DINING.webp" },
+  warm3bed: {
+    mp4: "D5-7F-WarmGreige-3Bed-OneTake.mp4",
+    poster: "renders_warmgreige_3bed/005_MEDIA.webp",
+    diningLabel: "00:25 餐廳高低＆電腦區",
+    room3Label:  "01:12 次臥二全室高低環拍",
+  },
+  "3bed": {
+    mp4: "D5-7F-SlateGrey-3Bed-OneTake.mp4",
+    poster: "renders_slategrey_3bed/006_DINING.webp",
+    diningLabel: "00:25 餐廳高低＆電腦區",
+    room3Label:  "01:12 次臥二全室高低環拍",
+  },
+  studio: {
+    mp4: "D5-7F-SlateGrey-Studio-OneTake.mp4",
+    poster: "renders_slategrey/013_STUDIO.webp",
+    diningLabel: "00:25 餐廳高低＆四人餐桌",
+    room3Label:  "01:12 電競書房高低＆俯瞰環拍",
+  },
 };
 if (otVid) {
   document.querySelectorAll("#vidStyleToggle button").forEach(btn => {
@@ -1101,6 +1122,8 @@ if (otVid) {
       if (otSrc) otSrc.src = cfg.mp4;
       otVid.src = cfg.mp4;
       if (otDl) otDl.href = cfg.mp4;
+      if (chDining) chDining.textContent = cfg.diningLabel;
+      if (chRoom3)  chRoom3.textContent  = cfg.room3Label;
       otVid.load();
       otVid.addEventListener("loadedmetadata", () => {
         otVid.currentTime = Math.min(curT, otVid.duration || curT);
